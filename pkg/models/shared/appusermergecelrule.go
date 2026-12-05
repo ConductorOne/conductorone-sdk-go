@@ -7,10 +7,29 @@ package shared
 //	reads the variable `account` and returns a string or a list of strings; an empty key
 //	never matches.
 type AppUserMergeCelRule struct {
+	// Optional. What the rule is for. Empty in AppUserSourceReasonRuleMatch.
+	Description *string `json:"description,omitempty"`
+	// The rule's name, shown in the rules list. Unique among the app's rules, ignoring case.
+	//  Empty for rules saved before names existed, and in AppUserSourceReasonRuleMatch.
+	DisplayName *string `json:"displayName,omitempty"`
 	// The expression evaluated against each existing account. Required.
 	ExistingAppUserKeyCel *string `json:"existingAppUserKeyCel,omitempty"`
 	// The expression evaluated against the incoming account record.
 	IncomingKeyCel *string `json:"incomingKeyCel,omitempty"`
+}
+
+func (a *AppUserMergeCelRule) GetDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Description
+}
+
+func (a *AppUserMergeCelRule) GetDisplayName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.DisplayName
 }
 
 func (a *AppUserMergeCelRule) GetExistingAppUserKeyCel() *string {

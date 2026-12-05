@@ -36,8 +36,12 @@ type SystemLogServiceListEventsRequest struct {
 	// The pageSize field.
 	PageSize *int `json:"pageSize,omitempty"`
 	// The pageToken field.
-	PageToken *string    `json:"pageToken,omitempty"`
-	Since     *time.Time `json:"since,omitempty"`
+	PageToken *string `json:"pageToken,omitempty"`
+	// Resume the stored checkpoint for the requested direction; omit filters and page_token.
+	//  Checkpoints are scoped to the authenticated principal and saved on a
+	//  best-effort basis; resuming may replay events if the latest save failed.
+	ResumeStoredCheckpoint *bool      `json:"resumeStoredCheckpoint,omitempty"`
+	Since                  *time.Time `json:"since,omitempty"`
 	// The sinceEventUid field.
 	SinceEventUID *string `json:"sinceEventUid,omitempty"`
 	// The sortDirection field.
@@ -70,6 +74,13 @@ func (s *SystemLogServiceListEventsRequest) GetPageToken() *string {
 		return nil
 	}
 	return s.PageToken
+}
+
+func (s *SystemLogServiceListEventsRequest) GetResumeStoredCheckpoint() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ResumeStoredCheckpoint
 }
 
 func (s *SystemLogServiceListEventsRequest) GetSince() *time.Time {

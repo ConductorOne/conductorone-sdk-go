@@ -12,6 +12,9 @@ ListEvents pulls Events from the ConductorOne system.
 
  This endpoint should be used to synchronize the
  system log events to external systems.
+ Events are ordered by event ID and may be replayed; consumers should
+ deduplicate by event ID. Events that arrive after the visibility horizon
+ and behind a saved cursor can be missed.
 
 ### Example Usage
 

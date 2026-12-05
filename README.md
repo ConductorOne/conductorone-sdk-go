@@ -364,13 +364,14 @@ func main() {
 * [ListAppUserCredentials](docs/sdks/appuser/README.md#listappusercredentials) - List App User Credentials
 * [ListAppUsersForUser](docs/sdks/appuser/README.md#listappusersforuser) - List App Users For User
 * [ListOwnedServiceAccounts](docs/sdks/appuser/README.md#listownedserviceaccounts) - List Owned Service Accounts
-* [Merge](docs/sdks/appuser/README.md#merge) - Merge
+* [~~Merge~~](docs/sdks/appuser/README.md#merge) - Merge :warning: **Deprecated**
 * [Search](docs/sdks/appuser/README.md#search) - Search
 * [Update](docs/sdks/appuser/README.md#update) - Update
 
 ### [AppUserMergeRules](docs/sdks/appusermergerules/README.md)
 
 * [Get](docs/sdks/appusermergerules/README.md#get) - Get
+* [ListSources](docs/sdks/appusermergerules/README.md#listsources) - List Sources
 * [ResetToDefaults](docs/sdks/appusermergerules/README.md#resettodefaults) - Reset To Defaults
 * [Update](docs/sdks/appusermergerules/README.md#update) - Update
 
@@ -449,6 +450,7 @@ func main() {
 
 ### [AutomationExecutionActions](docs/sdks/automationexecutionactions/README.md)
 
+* [RetryAutomationExecutions](docs/sdks/automationexecutionactions/README.md#retryautomationexecutions) - Retry Automation Executions
 * [TerminateAutomation](docs/sdks/automationexecutionactions/README.md#terminateautomation) - Terminate Automation
 
 ### [AutomationExecutionSearch](docs/sdks/automationexecutionsearch/README.md)
@@ -613,6 +615,7 @@ func main() {
 * [ListUsableEdges](docs/sdks/edge/README.md#listusableedges) - List Usable Edges
 * [PreviewEgressHostDecision](docs/sdks/edge/README.md#previewegresshostdecision) - Preview Egress Host Decision
 * [PreviewEgressRulesUpdate](docs/sdks/edge/README.md#previewegressrulesupdate) - Preview Egress Rules Update
+* [RefreshInferenceModelDiscovery](docs/sdks/edge/README.md#refreshinferencemodeldiscovery) - Refresh Inference Model Discovery
 * [Update](docs/sdks/edge/README.md#update) - Update
 
 ### [EdgeIntegration](docs/sdks/edgeintegration/README.md)
@@ -806,6 +809,14 @@ func main() {
 * [List](docs/sdks/localdirectoryconfig/README.md#list) - List
 * [Update](docs/sdks/localdirectoryconfig/README.md#update) - Update
 
+### [LocalDirectoryMember](docs/sdks/localdirectorymember/README.md)
+
+* [Disable](docs/sdks/localdirectorymember/README.md#disable) - Disable
+* [Enable](docs/sdks/localdirectorymember/README.md#enable) - Enable
+* [Get](docs/sdks/localdirectorymember/README.md#get) - Get
+* [ResetSignIn](docs/sdks/localdirectorymember/README.md#resetsignin) - Reset Sign In
+* [Search](docs/sdks/localdirectorymember/README.md#search) - Search
+
 ### [LocalUserInvitation](docs/sdks/localuserinvitation/README.md)
 
 * [Create](docs/sdks/localuserinvitation/README.md#create) - Create
@@ -882,6 +893,14 @@ func main() {
 * [Get](docs/sdks/modelapikey/README.md#get) - Get
 * [List](docs/sdks/modelapikey/README.md#list) - List
 * [Revoke](docs/sdks/modelapikey/README.md#revoke) - Revoke
+
+### [MyCredentials](docs/sdks/mycredentials/README.md)
+
+* [Delete](docs/sdks/mycredentials/README.md#delete) - Delete
+* [FinishEnrollment](docs/sdks/mycredentials/README.md#finishenrollment) - Finish Enrollment
+* [List](docs/sdks/mycredentials/README.md#list) - List
+* [StartEnrollment](docs/sdks/mycredentials/README.md#startenrollment) - Start Enrollment
+* [Update](docs/sdks/mycredentials/README.md#update) - Update
 
 ### [MyFundLimits](docs/sdks/myfundlimits/README.md)
 
@@ -1372,6 +1391,8 @@ func main() {
 * [Delete](docs/sdks/virtualmcpserver/README.md#delete) - Delete
 * [Get](docs/sdks/virtualmcpserver/README.md#get) - Get
 * [List](docs/sdks/virtualmcpserver/README.md#list) - List
+* [Search](docs/sdks/virtualmcpserver/README.md#search) - Search
+* [Summary](docs/sdks/virtualmcpserver/README.md#summary) - Summary
 * [Update](docs/sdks/virtualmcpserver/README.md#update) - Update
 
 ### [VirtualMCPServerMySearch](docs/sdks/virtualmcpservermysearch/README.md)
