@@ -1824,14 +1824,30 @@ components:
                     description: The unique identifier of this conflict monitor.
                     type: string
                 negateGroupB:
-                    description: |-
-                        When true, the rule flags users who are in set A but NOT in set B ("is not
-                         in"), instead of the default A-and-B intersection.
+                    deprecated: true
+                    description: 'Deprecated: use rule. True when rule is holds_a_without_b.'
                     type: boolean
                 notificationConfig:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.accessconflict.v1.NotificationConfig'
                         - type: "null"
+                rule:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.accessconflict.v1.ConflictMonitorRule'
+                        - type: "null"
+                severity:
+                    description: |-
+                        Effective severity for new findings from this monitor. This is medium until
+                         configured severity is enabled for your tenant, even if another value is stored.
+                    enum:
+                        - FINDING_SEVERITY_UNSPECIFIED
+                        - FINDING_SEVERITY_INFO
+                        - FINDING_SEVERITY_LOW
+                        - FINDING_SEVERITY_MEDIUM
+                        - FINDING_SEVERITY_HIGH
+                        - FINDING_SEVERITY_CRITICAL
+                    type: string
+                    x-speakeasy-unknown-values: allow
                 updatedAt:
                     format: date-time
                     type:
@@ -1853,6 +1869,24 @@ components:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.accessconflict.v1.NotificationConfig'
                         - type: "null"
+                rule:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.accessconflict.v1.ConflictMonitorRule'
+                        - type: "null"
+                severity:
+                    description: |-
+                        Configured severity for new findings. Defaults to medium when unset.
+                         The value is stored, but monitor responses and new findings use medium until
+                         configured severity is enabled for your tenant.
+                    enum:
+                        - FINDING_SEVERITY_UNSPECIFIED
+                        - FINDING_SEVERITY_INFO
+                        - FINDING_SEVERITY_LOW
+                        - FINDING_SEVERITY_MEDIUM
+                        - FINDING_SEVERITY_HIGH
+                        - FINDING_SEVERITY_CRITICAL
+                    type: string
+                    x-speakeasy-unknown-values: allow
             required:
                 - displayName
             title: Conflict Monitor Create Request
@@ -1868,6 +1902,16 @@ components:
             title: Conflict Monitor Delete Response
             type: object
             x-speakeasy-name-override: ConflictMonitorDeleteResponse
+        c1.api.accessconflict.v1.ConflictMonitorHoldsAWithoutBRule:
+            description: A conflict when the user holds anything in group A and nothing in group B.
+            title: Conflict Monitor Holds A Without B Rule
+            type: object
+            x-speakeasy-name-override: ConflictMonitorHoldsAWithoutBRule
+        c1.api.accessconflict.v1.ConflictMonitorHoldsBothRule:
+            description: A conflict when the user holds anything in group A and anything in group B.
+            title: Conflict Monitor Holds Both Rule
+            type: object
+            x-speakeasy-name-override: ConflictMonitorHoldsBothRule
         c1.api.accessconflict.v1.ConflictMonitorRef:
             description: The ConflictMonitorRef message.
             properties:
@@ -1877,6 +1921,26 @@ components:
             title: Conflict Monitor Ref
             type: object
             x-speakeasy-name-override: ConflictMonitorRef
+        c1.api.accessconflict.v1.ConflictMonitorRule:
+            description: |
+                The rule a conflict monitor detects. A rule's entitlement lists are set
+                 through the monitor's entitlement bindings (groups A and B).
+
+                This message contains a oneof named type. Only a single field of the following list may be set at a time:
+                  - holdsBoth
+                  - holdsAWithoutB
+            properties:
+                holdsAWithoutB:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.accessconflict.v1.ConflictMonitorHoldsAWithoutBRule'
+                        - type: "null"
+                holdsBoth:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.accessconflict.v1.ConflictMonitorHoldsBothRule'
+                        - type: "null"
+            title: Conflict Monitor Rule
+            type: object
+            x-speakeasy-name-override: ConflictMonitorRule
         c1.api.accessconflict.v1.ConflictMonitorUpdateRequestInput:
             description: The request message for updating an existing conflict monitor.
             properties:
@@ -1887,14 +1951,35 @@ components:
                     description: The updated human-readable name for the conflict monitor.
                     type: string
                 negateGroupB:
+                    deprecated: true
                     description: |-
-                        When true, the rule flags users who are in set A but NOT in set B ("is not
-                         in"), instead of the default A-and-B intersection.
+                        Deprecated: use rule. Read only when rule is unset. When true, the rule
+                         flags users who are in set A but NOT in set B ("is not in"), instead of
+                         the default A-and-B intersection.
                     type: boolean
                 notificationConfig:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.accessconflict.v1.NotificationConfig'
                         - type: "null"
+                rule:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.accessconflict.v1.ConflictMonitorRule'
+                        - type: "null"
+                severity:
+                    description: |-
+                        Configured severity for new findings. Unset preserves the stored value.
+                         Explicit values replace the stored configuration, even when responses use medium.
+                         Monitor responses and new findings use medium until configured severity is
+                         enabled for your tenant.
+                    enum:
+                        - FINDING_SEVERITY_UNSPECIFIED
+                        - FINDING_SEVERITY_INFO
+                        - FINDING_SEVERITY_LOW
+                        - FINDING_SEVERITY_MEDIUM
+                        - FINDING_SEVERITY_HIGH
+                        - FINDING_SEVERITY_CRITICAL
+                    type: string
+                    x-speakeasy-unknown-values: allow
             title: Conflict Monitor Update Request
             type: object
             x-speakeasy-name-override: ConflictMonitorUpdateRequest
@@ -4779,7 +4864,9 @@ components:
             description: The SelectedUsersScope message.
             properties:
                 userIds:
-                    description: The userIds field.
+                    description: |-
+                        The users in scope. Accepts at most 200 user IDs; requests with more are rejected.
+                         To scope to a larger population, use user criteria or a CEL expression instead.
                     items:
                         type: string
                     type:
@@ -4844,14 +4931,16 @@ components:
             description: The UserCriteriaScope message.
             properties:
                 groupAppEntitlementsRef:
-                    description: The groupAppEntitlementsRef field.
+                    description: |-
+                        Scopes to members of these group entitlements. Accepts at most 10 group entitlement
+                         references; requests with more are rejected.
                     items:
                         $ref: '#/components/schemas/c1.api.app.v1.AppEntitlementRef'
                     type:
                         - array
                         - "null"
                 managerUserIds:
-                    description: The managerUserIds field.
+                    description: Scopes to the direct reports of these managers. Accepts at most 32 manager user IDs.
                     items:
                         type: string
                     type:
@@ -9560,6 +9649,111 @@ components:
             title: Virtual Mcp Server Service List Response
             type: object
             x-speakeasy-name-override: VirtualMCPServerServiceListResponse
+        c1.api.ai_governance.v1.VirtualMCPServerServiceSearchRequest:
+            description: |-
+                VirtualMCPServerServiceSearchRequest searches the tenant's Virtual MCP
+                 Servers. A server must match every filter that is set.
+            properties:
+                assignedToolsOnly:
+                    description: |-
+                        When true, match only servers composed from assigned tools. Cannot be
+                         combined with a mapped source filter.
+                    type: boolean
+                mappedSourceAppId:
+                    description: |-
+                        Application of the mapped source to match. Set together with
+                         mapped_source_connector_id.
+                    type: string
+                mappedSourceConnectorId:
+                    description: |-
+                        Connector of the mapped source to match. Set together with
+                         mapped_source_app_id.
+                    type: string
+                pageSize:
+                    description: Maximum number of results to return. The maximum is 100.
+                    format: int32
+                    type: integer
+                pageToken:
+                    description: Pagination token returned by a previous request.
+                    type: string
+                query:
+                    description: Case-insensitive text that the display name or slug must contain.
+                    type: string
+                requirement:
+                    description: Connection requirements to match. Unspecified matches any requirements.
+                    enum:
+                        - VIRTUAL_MCP_SERVER_REQUIREMENT_FILTER_UNSPECIFIED
+                        - VIRTUAL_MCP_SERVER_REQUIREMENT_FILTER_NONE
+                        - VIRTUAL_MCP_SERVER_REQUIREMENT_FILTER_DPOP_ONLY
+                        - VIRTUAL_MCP_SERVER_REQUIREMENT_FILTER_DEVICE_TRUST
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                states:
+                    description: Lifecycle states to include. Empty matches every state.
+                    items:
+                        enum:
+                            - VIRTUAL_MCP_SERVER_STATE_UNSPECIFIED
+                            - VIRTUAL_MCP_SERVER_STATE_ACTIVE
+                            - VIRTUAL_MCP_SERVER_STATE_DISABLED
+                        type: string
+                        x-speakeasy-unknown-values: allow
+                    type:
+                        - array
+                        - "null"
+            title: Virtual Mcp Server Service Search Request
+            type: object
+            x-speakeasy-name-override: VirtualMCPServerServiceSearchRequest
+        c1.api.ai_governance.v1.VirtualMCPServerServiceSearchResponse:
+            description: |-
+                VirtualMCPServerServiceSearchResponse contains one page of matching Virtual
+                 MCP Servers, ordered by display name and then ID.
+            properties:
+                list:
+                    description: Matching Virtual MCP Servers in this page.
+                    items:
+                        $ref: '#/components/schemas/c1.api.ai_governance.v1.VirtualMCPServer'
+                    type:
+                        - array
+                        - "null"
+                nextPageToken:
+                    description: Token to retrieve the next page. Empty when there are no more results.
+                    type: string
+            title: Virtual Mcp Server Service Search Response
+            type: object
+            x-speakeasy-name-override: VirtualMCPServerServiceSearchResponse
+        c1.api.ai_governance.v1.VirtualMCPServerServiceSummaryResponse:
+            description: |-
+                VirtualMCPServerServiceSummaryResponse contains tenant-wide counts for
+                 Virtual MCP Servers that are not deleted.
+            properties:
+                activeCount:
+                    description: Number of active servers.
+                    format: int64
+                    type: string
+                activeWithoutRequirementsCount:
+                    description: Number of active servers that require neither DPoP nor device trust.
+                    format: int64
+                    type: string
+                disabledCount:
+                    description: Number of disabled servers.
+                    format: int64
+                    type: string
+                mappedSources:
+                    description: |-
+                        Distinct mapped sources used by servers. Use these values to build source
+                         filters for Search.
+                    items:
+                        $ref: '#/components/schemas/c1.api.ai_governance.v1.VirtualMCPMappedSource'
+                    type:
+                        - array
+                        - "null"
+                usersWithAccessCount:
+                    description: Number of distinct users with a `use` grant on at least one active server.
+                    format: int64
+                    type: string
+            title: Virtual Mcp Server Service Summary Response
+            type: object
+            x-speakeasy-name-override: VirtualMCPServerServiceSummaryResponse
         c1.api.ai_governance.v1.VirtualMCPServerServiceUpdateRequestInput:
             description: VirtualMCPServerServiceUpdateRequest updates mutable Virtual MCP Server fields.
             properties:
@@ -10724,9 +10918,9 @@ components:
                     description: |-
                         Evaluation order: lower numbers evaluate first; rules are sorted by
                          (priority asc, id asc). On create, this is a 1-indexed insertion slot and
-                         the server re-packs siblings densely; omit it to append last. Ignored on
-                         update — use ReorderAppEntitlementRoutingRules (list order = priority order)
-                         to change an existing rule's position.
+                         the server re-packs siblings densely; omit it to append last. Not accepted
+                         on update — use ReorderAppEntitlementRoutingRules (list order = priority
+                         order) to change an existing rule's position.
                     format: int32
                     type: integer
                 settings:
@@ -12031,7 +12225,7 @@ components:
             description: The app resource expand mask lets you get information about related objects from the request.
             properties:
                 paths:
-                    description: The app resource expanded fields. Maybe be any combination of "*", "app_id", "app_resource_type_id".
+                    description: The app resource expanded fields. May be any combination of "*", "app_id", "app_resource_type_id", "parent_app_resource_type_id", and "parent_app_resource_id".
                     items:
                         type: string
                     type:
@@ -12568,6 +12762,17 @@ components:
                     type:
                         - object
                         - "null"
+                sources:
+                    description: |-
+                        The connectors and other applications this account has records from, with each record's ID: the
+                         application's connectors first, then other applications, each sorted by ID. Reasons aren't included here;
+                         ListSources returns each record with the reason it's on the account.
+                    items:
+                        $ref: '#/components/schemas/c1.api.app.v1.AppUserSource'
+                    readOnly: true
+                    type:
+                        - array
+                        - "null"
                 status:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.app.v1.AppUserStatus'
@@ -12699,6 +12904,14 @@ components:
                  reads the variable `account` and returns a string or a list of strings; an empty key
                  never matches.
             properties:
+                description:
+                    description: Optional. What the rule is for. Empty in AppUserSourceReasonRuleMatch.
+                    type: string
+                displayName:
+                    description: |-
+                        The rule's name, shown in the rules list. Unique among the app's rules, ignoring case.
+                         Empty for rules saved before names existed, and in AppUserSourceReasonRuleMatch.
+                    type: string
                 existingAppUserKeyCel:
                     description: The expression evaluated against each existing account. Required.
                     type: string
@@ -12787,6 +13000,19 @@ components:
             title: App User Merge Rules Service Get Response
             type: object
             x-speakeasy-name-override: AppUserMergeRulesServiceGetResponse
+        c1.api.app.v1.AppUserMergeRulesServiceListSourcesResponse:
+            description: The AppUserMergeRulesServiceListSourcesResponse message contains the records that make up an account.
+            properties:
+                sources:
+                    description: 'The account''s records: records from the application''s connectors first, then records from other applications.'
+                    items:
+                        $ref: '#/components/schemas/c1.api.app.v1.AppUserSource'
+                    type:
+                        - array
+                        - "null"
+            title: App User Merge Rules Service List Sources Response
+            type: object
+            x-speakeasy-name-override: AppUserMergeRulesServiceListSourcesResponse
         c1.api.app.v1.AppUserMergeRulesServiceResetToDefaultsRequestInput:
             description: The AppUserMergeRulesServiceResetToDefaultsRequest message identifies the application whose rules to reset.
             properties:
@@ -13011,6 +13237,23 @@ components:
                 excludeDeletedApps:
                     description: When true, excludes app users belonging to soft-deleted apps.
                     type: boolean
+                excludeSourceAppIds:
+                    description: Remove accounts with a record from any of these other applications.
+                    items:
+                        type: string
+                    type:
+                        - array
+                        - "null"
+                excludeSourceConnectorIds:
+                    description: |-
+                        Remove accounts with a record from any of these connectors of the application. Together with
+                         exclude_source_app_ids, this finds accounts that share no source with a given set, such as accounts that
+                         could be merged with another.
+                    items:
+                        type: string
+                    type:
+                        - array
+                        - "null"
                 expandMask:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.app.v1.AppUserExpandMask'
@@ -13054,6 +13297,25 @@ components:
                         - APP_USER_SEARCH_SORT_BY_APP
                     type: string
                     x-speakeasy-unknown-values: allow
+                sourceAppIds:
+                    description: |-
+                        Restrict results to accounts with a record from at least one of these other applications,
+                         whose accounts are bound to this application, or from one of the connectors in source_connector_ids.
+                    items:
+                        type: string
+                    type:
+                        - array
+                        - "null"
+                sourceConnectorIds:
+                    description: |-
+                        Restrict results to accounts with a record from at least one of these connectors of the
+                         application, or from at least one of the applications in source_app_ids. When both are
+                         empty, sources aren't used to include accounts.
+                    items:
+                        type: string
+                    type:
+                        - array
+                        - "null"
                 userIds:
                     description: A list of user IDs to restrict the search by.
                     items:
@@ -13147,6 +13409,151 @@ components:
             title: App User Service Update Response
             type: object
             x-speakeasy-name-override: AppUserServiceUpdateResponse
+        c1.api.app.v1.AppUserSource:
+            description: One record that makes up an account.
+            properties:
+                kind:
+                    description: Where the record came from.
+                    enum:
+                        - KIND_UNSPECIFIED
+                        - KIND_CONNECTOR
+                        - KIND_EXTERNAL
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                reason:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserSourceReason'
+                        - type: "null"
+                recordId:
+                    description: The record's ID in its source. For a connector record, this is the connector's resource ID without its resource type.
+                    type: string
+                resourceTypeId:
+                    description: For a connector record, the connector resource type of the record, such as "user". Empty for an external record.
+                    type: string
+                sourceId:
+                    description: For a connector record, the ID of the connector. For an external record, the ID of the application the record came from.
+                    type: string
+            title: App User Source
+            type: object
+            x-speakeasy-name-override: AppUserSource
+        c1.api.app.v1.AppUserSourceReason:
+            description: |
+                Why a record is on its account.
+
+                This message contains a oneof named reason. Only a single field of the following list may be set at a time:
+                  - created
+                  - ruleMatch
+                  - merged
+                  - legacy
+                  - resourceIdMatch
+            properties:
+                created:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserSourceReasonCreated'
+                        - type: "null"
+                legacy:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserSourceReasonLegacy'
+                        - type: "null"
+                merged:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserSourceReasonMerged'
+                        - type: "null"
+                placedAt:
+                    format: date-time
+                    type:
+                        - string
+                        - "null"
+                resourceIdMatch:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserSourceReasonResourceIdMatch'
+                        - type: "null"
+                ruleMatch:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserSourceReasonRuleMatch'
+                        - type: "null"
+            title: App User Source Reason
+            type: object
+            x-speakeasy-name-override: AppUserSourceReason
+        c1.api.app.v1.AppUserSourceReasonCreated:
+            description: 'The AppUserSourceReasonCreated message is empty: the account was created from the record.'
+            title: App User Source Reason Created
+            type: object
+            x-speakeasy-name-override: AppUserSourceReasonCreated
+        c1.api.app.v1.AppUserSourceReasonLegacy:
+            description: 'The AppUserSourceReasonLegacy message is empty: no reason was recorded when the record was placed.'
+            title: App User Source Reason Legacy
+            type: object
+            x-speakeasy-name-override: AppUserSourceReasonLegacy
+        c1.api.app.v1.AppUserSourceReasonMerged:
+            description: The merge that moved a record onto its account.
+            properties:
+                actorUserId:
+                    description: The ID of the user who confirmed the merge.
+                    type: string
+                mergeRecordId:
+                    description: The ID of the merge's record in the merge history.
+                    type: string
+                planId:
+                    description: The ID of the merge batch the merge belonged to.
+                    type: string
+                previousAppUserId:
+                    description: The ID of the account the record was moved off.
+                    type: string
+            title: App User Source Reason Merged
+            type: object
+            x-speakeasy-name-override: AppUserSourceReasonMerged
+        c1.api.app.v1.AppUserSourceReasonResourceIdMatch:
+            description: The connector resource ID that joined a record to its account.
+            properties:
+                resourceId:
+                    description: The connector resource ID shared with a record already on the account.
+                    type: string
+            title: App User Source Reason Resource Id Match
+            type: object
+            x-speakeasy-name-override: AppUserSourceReasonResourceIdMatch
+        c1.api.app.v1.AppUserSourceReasonRuleMatch:
+            description: |
+                The account merge rule that matched a record to its account.
+
+                This message contains a oneof named rule. Only a single field of the following list may be set at a time:
+                  - builtin
+                  - cel
+            properties:
+                builtin:
+                    description: |-
+                        The built-in rule that matched.
+                        This field is part of the `rule` oneof.
+                        See the documentation for `c1.api.app.v1.AppUserSourceReasonRuleMatch` for more details.
+                    enum:
+                        - APP_USER_MERGE_BUILTIN_RULE_UNSPECIFIED
+                        - APP_USER_MERGE_BUILTIN_RULE_PRIMARY_EMAIL
+                        - APP_USER_MERGE_BUILTIN_RULE_ANY_EMAIL
+                        - APP_USER_MERGE_BUILTIN_RULE_USERNAME
+                    type:
+                        - string
+                        - "null"
+                    x-speakeasy-unknown-values: allow
+                cel:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.app.v1.AppUserMergeCelRule'
+                        - type: "null"
+                matchedField:
+                    description: The field of the incoming record that produced the value, when known.
+                    type: string
+                matchedKey:
+                    description: The value both sides produced.
+                    type: string
+                ruleId:
+                    description: The ID of the rule that matched.
+                    type: string
+                ruleSetVersion:
+                    description: The rule_set_version in force when the record was matched.
+                    format: int64
+                    type: string
+            title: App User Source Reason Rule Match
+            type: object
+            x-speakeasy-name-override: AppUserSourceReasonRuleMatch
         c1.api.app.v1.AppUserStatus:
             description: The satus of the applicaiton user.
             properties:
@@ -16824,7 +17231,7 @@ components:
                     description: The description field.
                     type: string
                 displayName:
-                    description: The displayName field.
+                    description: Required when update_mask is unset or includes display_name.
                     type: string
                 enabled:
                     description: The enabled field.
@@ -16833,6 +17240,10 @@ components:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.app.v1.AppEntitlementRoutingRuleSettings'
                         - type: "null"
+                updateMask:
+                    type:
+                        - string
+                        - "null"
             title: Update App Entitlement Routing Rule Request
             type: object
             x-speakeasy-name-override: UpdateAppEntitlementRoutingRuleRequest
@@ -19756,6 +20167,11 @@ components:
                 isDraft:
                     description: The isDraft field.
                     type: boolean
+                lastRetriedAt:
+                    format: date-time
+                    type:
+                        - string
+                        - "null"
                 state:
                     description: The state field.
                     enum:
@@ -21270,6 +21686,49 @@ components:
             title: Resolve Paused Automation Executions Response
             type: object
             x-speakeasy-name-override: ResolvePausedAutomationExecutionsResponse
+        c1.api.automations.v1.RetryAutomationExecutionResult:
+            description: The RetryAutomationExecutionResult message.
+            properties:
+                executionId:
+                    description: The automation execution this result is for.
+                    format: int64
+                    type: string
+                retried:
+                    description: True when the execution was queued to resume from its failed step.
+                    type: boolean
+                skippedReason:
+                    description: Why the execution was not retried. Empty when retried is true.
+                    type: string
+            title: Retry Automation Execution Result
+            type: object
+            x-speakeasy-name-override: RetryAutomationExecutionResult
+        c1.api.automations.v1.RetryAutomationExecutionsRequest:
+            description: The RetryAutomationExecutionsRequest message.
+            properties:
+                executionIds:
+                    description: The failed automation executions to retry. Up to 50 per request.
+                    items:
+                        format: int64
+                        type: string
+                    type:
+                        - array
+                        - "null"
+            title: Retry Automation Executions Request
+            type: object
+            x-speakeasy-name-override: RetryAutomationExecutionsRequest
+        c1.api.automations.v1.RetryAutomationExecutionsResponse:
+            description: The RetryAutomationExecutionsResponse message.
+            properties:
+                results:
+                    description: One result per requested execution, in request order.
+                    items:
+                        $ref: '#/components/schemas/c1.api.automations.v1.RetryAutomationExecutionResult'
+                    type:
+                        - array
+                        - "null"
+            title: Retry Automation Executions Response
+            type: object
+            x-speakeasy-name-override: RetryAutomationExecutionsResponse
         c1.api.automations.v1.RunAutomation:
             description: |
                 RunAutomation: kick off the execution of an automation template.
@@ -22364,6 +22823,283 @@ components:
             title: Ensure Onboarding Session Response
             type: object
             x-speakeasy-name-override: EnsureOnboardingSessionResponse
+        c1.api.credential.v1.MyCredential:
+            description: |
+                MyCredential represents a sign-in credential enrolled for the currently authenticated user.
+
+                This message contains a oneof named details. Only a single field of the following list may be set at a time:
+                  - passkey
+            properties:
+                canDelete:
+                    description: Whether the user may remove this credential without locking themselves out under the effective sign-in policy. Read-only.
+                    readOnly: true
+                    type: boolean
+                createdAt:
+                    format: date-time
+                    readOnly: true
+                    type:
+                        - string
+                        - "null"
+                credentialType:
+                    description: Type of sign-in credential (for example passkey, authenticator app, or password). Read-only.
+                    enum:
+                        - CREDENTIAL_TYPE_UNSPECIFIED
+                        - CREDENTIAL_TYPE_PASSKEY
+                        - CREDENTIAL_TYPE_PASSWORD
+                        - CREDENTIAL_TYPE_TOTP
+                        - CREDENTIAL_TYPE_EMAIL_OTP
+                        - CREDENTIAL_TYPE_RECOVERY_CODE
+                        - CREDENTIAL_TYPE_DELEGATED_GOOGLE
+                        - CREDENTIAL_TYPE_DELEGATED_MICROSOFT
+                        - CREDENTIAL_TYPE_UPSTREAM_IDP
+                    readOnly: true
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                displayName:
+                    description: Human-readable name for this credential.
+                    type: string
+                id:
+                    description: Unique identifier for this credential. Read-only.
+                    readOnly: true
+                    type: string
+                lastUsedAt:
+                    format: date-time
+                    readOnly: true
+                    type:
+                        - string
+                        - "null"
+                passkey:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyPasskeyDetails'
+                        - type: "null"
+                updatedAt:
+                    format: date-time
+                    readOnly: true
+                    type:
+                        - string
+                        - "null"
+            title: My Credential
+            type: object
+            x-speakeasy-name-override: MyCredential
+        c1.api.credential.v1.MyCredentialsServiceDeleteRequestInput:
+            description: MyCredentialsServiceDeleteRequest revokes an enrolled credential for the authenticated user.
+            title: My Credentials Service Delete Request
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceDeleteRequest
+        c1.api.credential.v1.MyCredentialsServiceDeleteResponse:
+            description: MyCredentialsServiceDeleteResponse is returned when the credential has been revoked.
+            title: My Credentials Service Delete Response
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceDeleteResponse
+        c1.api.credential.v1.MyCredentialsServiceFinishEnrollmentRequestInput:
+            description: |
+                MyCredentialsServiceFinishEnrollmentRequest completes an enrollment started by StartEnrollment.
+
+                This message contains a oneof named response. Only a single field of the following list may be set at a time:
+                  - passkey
+                  - totp
+            properties:
+                displayName:
+                    description: Optional custom display name for the newly enrolled credential.
+                    type: string
+                passkey:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyPasskeyCreationResponse'
+                        - type: "null"
+                totp:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyTotpEnrollmentResponse'
+                        - type: "null"
+            title: My Credentials Service Finish Enrollment Request
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceFinishEnrollmentRequest
+        c1.api.credential.v1.MyCredentialsServiceFinishEnrollmentResponse:
+            description: MyCredentialsServiceFinishEnrollmentResponse returns the newly enrolled credential.
+            properties:
+                credential:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyCredential'
+                        - type: "null"
+            title: My Credentials Service Finish Enrollment Response
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceFinishEnrollmentResponse
+        c1.api.credential.v1.MyCredentialsServiceListResponse:
+            description: MyCredentialsServiceListResponse returns the authenticated user's credentials and self-management capabilities.
+            properties:
+                allowedEnrollmentTypes:
+                    description: Credential types the authenticated user is permitted to enroll under their effective policies.
+                    items:
+                        enum:
+                            - CREDENTIAL_TYPE_UNSPECIFIED
+                            - CREDENTIAL_TYPE_PASSKEY
+                            - CREDENTIAL_TYPE_PASSWORD
+                            - CREDENTIAL_TYPE_TOTP
+                            - CREDENTIAL_TYPE_EMAIL_OTP
+                            - CREDENTIAL_TYPE_RECOVERY_CODE
+                            - CREDENTIAL_TYPE_DELEGATED_GOOGLE
+                            - CREDENTIAL_TYPE_DELEGATED_MICROSOFT
+                            - CREDENTIAL_TYPE_UPSTREAM_IDP
+                        type: string
+                        x-speakeasy-unknown-values: allow
+                    type:
+                        - array
+                        - "null"
+                canManage:
+                    description: Whether the authenticated user can manage native sign-in credentials in ConductorOne.
+                    type: boolean
+                credentials:
+                    description: Active native sign-in credentials enrolled for the authenticated user.
+                    items:
+                        $ref: '#/components/schemas/c1.api.credential.v1.MyCredential'
+                    type:
+                        - array
+                        - "null"
+                mutationAuthenticationExpiresAt:
+                    format: date-time
+                    type:
+                        - string
+                        - "null"
+            title: My Credentials Service List Response
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceListResponse
+        c1.api.credential.v1.MyCredentialsServiceStartEnrollmentRequest:
+            description: MyCredentialsServiceStartEnrollmentRequest begins enrolling a new native sign-in credential.
+            properties:
+                credentialType:
+                    description: Type of credential to enroll. Must be one of the user's allowed_enrollment_types.
+                    enum:
+                        - CREDENTIAL_TYPE_UNSPECIFIED
+                        - CREDENTIAL_TYPE_PASSKEY
+                        - CREDENTIAL_TYPE_PASSWORD
+                        - CREDENTIAL_TYPE_TOTP
+                        - CREDENTIAL_TYPE_EMAIL_OTP
+                        - CREDENTIAL_TYPE_RECOVERY_CODE
+                        - CREDENTIAL_TYPE_DELEGATED_GOOGLE
+                        - CREDENTIAL_TYPE_DELEGATED_MICROSOFT
+                        - CREDENTIAL_TYPE_UPSTREAM_IDP
+                    type: string
+                    x-speakeasy-unknown-values: allow
+            required:
+                - credentialType
+            title: My Credentials Service Start Enrollment Request
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceStartEnrollmentRequest
+        c1.api.credential.v1.MyCredentialsServiceStartEnrollmentResponse:
+            description: |
+                MyCredentialsServiceStartEnrollmentResponse returns the ceremony identifier and enrollment challenge.
+
+                This message contains a oneof named challenge. Only a single field of the following list may be set at a time:
+                  - passkey
+                  - totp
+            properties:
+                ceremonyId:
+                    description: Unique identifier for this enrollment ceremony, passed to FinishEnrollment.
+                    type: string
+                passkey:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyPasskeyCreationChallenge'
+                        - type: "null"
+                totp:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyTotpEnrollmentChallenge'
+                        - type: "null"
+            title: My Credentials Service Start Enrollment Response
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceStartEnrollmentResponse
+        c1.api.credential.v1.MyCredentialsServiceUpdateRequestInput:
+            description: MyCredentialsServiceUpdateRequest updates the editable fields of an enrolled credential.
+            properties:
+                credential:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyCredential'
+                        - type: "null"
+                updateMask:
+                    type:
+                        - string
+                        - "null"
+            title: My Credentials Service Update Request
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceUpdateRequest
+        c1.api.credential.v1.MyCredentialsServiceUpdateResponse:
+            description: MyCredentialsServiceUpdateResponse returns the updated credential.
+            properties:
+                credential:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credential.v1.MyCredential'
+                        - type: "null"
+            title: My Credentials Service Update Response
+            type: object
+            x-speakeasy-name-override: MyCredentialsServiceUpdateResponse
+        c1.api.credential.v1.MyPasskeyCreationChallenge:
+            description: MyPasskeyCreationChallenge holds WebAuthn creation options for registering a new passkey.
+            properties:
+                creationOptionsJson:
+                    description: Serialized WebAuthn PublicKeyCredentialCreationOptionsJSON for navigator.credentials.create().
+                    type: string
+            title: My Passkey Creation Challenge
+            type: object
+            x-speakeasy-name-override: MyPasskeyCreationChallenge
+        c1.api.credential.v1.MyPasskeyCreationResponse:
+            description: MyPasskeyCreationResponse holds the browser's WebAuthn registration result for a new passkey.
+            properties:
+                registrationResponseJson:
+                    description: Serialized WebAuthn RegistrationResponseJSON returned by PublicKeyCredential.toJSON().
+                    type: string
+            title: My Passkey Creation Response
+            type: object
+            x-speakeasy-name-override: MyPasskeyCreationResponse
+        c1.api.credential.v1.MyPasskeyDetails:
+            description: MyPasskeyDetails holds non-secret display metadata for an enrolled passkey.
+            properties:
+                backupEligible:
+                    description: Whether the passkey is eligible to be backed up and synced by the authenticator. Read-only.
+                    readOnly: true
+                    type: boolean
+                backupState:
+                    description: Whether the passkey is currently backed up by the authenticator. Read-only.
+                    readOnly: true
+                    type: boolean
+                transports:
+                    description: Authenticator transports reported at registration (for example internal, hybrid, usb, nfc, ble). Read-only.
+                    items:
+                        type: string
+                    readOnly: true
+                    type:
+                        - array
+                        - "null"
+            title: My Passkey Details
+            type: object
+            x-speakeasy-name-override: MyPasskeyDetails
+        c1.api.credential.v1.MyTotpEnrollmentChallenge:
+            description: MyTotpEnrollmentChallenge holds the shared secret and settings for adding an authenticator app.
+            properties:
+                digits:
+                    description: Number of digits in each one-time code.
+                    format: int32
+                    type: integer
+                otpauthUri:
+                    description: otpauth:// URI encoding the shared secret and settings for QR code display.
+                    type: string
+                period:
+                    format: duration
+                    type:
+                        - string
+                        - "null"
+                secret:
+                    description: Base32-encoded shared secret for manual entry into an authenticator app. Returned only once.
+                    type: string
+            title: My Totp Enrollment Challenge
+            type: object
+            x-speakeasy-name-override: MyTotpEnrollmentChallenge
+        c1.api.credential.v1.MyTotpEnrollmentResponse:
+            description: MyTotpEnrollmentResponse proves possession of the authenticator app secret from StartEnrollment.
+            properties:
+                code:
+                    description: Current verification code generated by the authenticator app.
+                    type: string
+            title: My Totp Enrollment Response
+            type: object
+            x-speakeasy-name-override: MyTotpEnrollmentResponse
         c1.api.credential_inventory.v1.CredentialInventoryPolicy:
             description: |-
                 CredentialInventoryPolicy defines which credential types your users may
@@ -22993,6 +23729,50 @@ components:
             title: Totp Constraints
             type: object
             x-speakeasy-name-override: TOTPConstraints
+        c1.api.credentialvending.v1.CredentialInput:
+            description: |-
+                A credential input described using ConductorOne's shared form field contract.
+                 Discovery includes labels, rendering hints and connector restrictions. When
+                 configuring a requester input, provide the field name, type and supported
+                 rules: string choices, unique string-list choices with item-count bounds,
+                 integer choices or inclusive bounds, or a boolean. Maps are fixed-only.
+                 Provider configuration, including CEL, is not supported for credential inputs.
+                 Names contain 1–256 bytes. Strings contain at most 4096 bytes, allowed
+                 sets and lists at most 1024 entries, and integers must be within the exact JSON
+                 integer range (-9007199254740991 through 9007199254740991). Saved arguments
+                 and requester policies together are limited to 64 KiB.
+            properties:
+                defaultValue:
+                    type:
+                        - string
+                        - number
+                        - object
+                        - array
+                        - boolean
+                        - "null"
+                field:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.form.v1.Field'
+                        - type: "null"
+            required:
+                - field
+            title: Credential Input
+            type: object
+            x-speakeasy-name-override: CredentialInput
+        c1.api.credentialvending.v1.CredentialRequesterArgumentView:
+            description: The connector definition and offering restrictions for one requester input.
+            properties:
+                field:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credentialvending.v1.CredentialInput'
+                        - type: "null"
+                policy:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.credentialvending.v1.CredentialInput'
+                        - type: "null"
+            title: Credential Requester Argument View
+            type: object
+            x-speakeasy-name-override: CredentialRequesterArgumentView
         c1.api.cross_app_access.v1.XAAAccessProfile:
             description: XAAAccessProfile is a requestable bundle of scopes for one resource server.
             properties:
@@ -25483,6 +26263,17 @@ components:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceRoute'
                         - type: "null"
+                inferenceConnections:
+                    description: |-
+                        Provider connections saved with or without routes, at most one per catalog entry. update_mask
+                         "inference_connections" replaces the set. The Edge runtime uses them only to list a provider's
+                         models; they never serve inference. The Edge runtime service principal must hold each Vault's
+                         OpenSecret grant.
+                    items:
+                        $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceConnection'
+                    type:
+                        - array
+                        - "null"
                 inferenceInvokeEntitlementId:
                     description: |-
                         The minted inference.invoke entitlement (derived from the Edge id). Empty
@@ -25517,6 +26308,17 @@ components:
                         - EDGE_MODE_DISABLED
                         - EDGE_MODE_OBSERVE
                         - EDGE_MODE_ENFORCE
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                responseInspectionProfile:
+                    description: |-
+                        Default inspection profile for hosted egress response bodies. Unspecified
+                         means strict. Requests always use strict inspection. Web balanced requires
+                         a runtime that supports it; older runtimes retain strict inspection.
+                    enum:
+                        - EDGE_RESPONSE_INSPECTION_PROFILE_UNSPECIFIED
+                        - EDGE_RESPONSE_INSPECTION_PROFILE_STRICT
+                        - EDGE_RESPONSE_INSPECTION_PROFILE_WEB_BALANCED
                     type: string
                     x-speakeasy-unknown-values: allow
                 tokenAudience:
@@ -25904,6 +26706,17 @@ components:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.edge.v1.EdgeEgressRequestMatch'
                         - type: "null"
+                responseInspectionProfile:
+                    description: |-
+                        Response-body inspection override, only applied to ALLOW rules.
+                         Unspecified inherits the Edge's profile; DENY and AUTHZEN clear this field.
+                         Requests always use strict inspection.
+                    enum:
+                        - EDGE_RESPONSE_INSPECTION_PROFILE_UNSPECIFIED
+                        - EDGE_RESPONSE_INSPECTION_PROFILE_STRICT
+                        - EDGE_RESPONSE_INSPECTION_PROFILE_WEB_BALANCED
+                    type: string
+                    x-speakeasy-unknown-values: allow
                 skipContentInspection:
                     description: |-
                         When true, decoding is optional for destinations matching this rule; inspection
@@ -26120,7 +26933,7 @@ components:
                     description: Entry identifier.
                     type: string
                 secretContentType:
-                    description: Content type the credential secret must have for API key entries.
+                    description: Required content type for a Vault credential secret used by this entry.
                     type: string
                 variants:
                     description: The variants field.
@@ -26250,6 +27063,71 @@ components:
             title: Edge Inference Circuit Breaker
             type: object
             x-speakeasy-name-override: EdgeInferenceCircuitBreaker
+        c1.api.edge.v1.EdgeInferenceConnection:
+            description: EdgeInferenceConnection is a Vault-backed credential for one inference catalog provider.
+            properties:
+                catalogEntryId:
+                    description: Catalog entry, e.g. anthropic. Unique within the Edge.
+                    type: string
+                region:
+                    description: The region field.
+                    type: string
+                secretId:
+                    description: The secretId field.
+                    type: string
+                variantId:
+                    description: Catalog variant of the entry; it sets the provider profile and destination.
+                    type: string
+                vaultBoundaryId:
+                    description: The vaultBoundaryId field.
+                    type: string
+                vertexChat:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceVertexChatConfig'
+                        - type: "null"
+            title: Edge Inference Connection
+            type: object
+            x-speakeasy-name-override: EdgeInferenceConnection
+        c1.api.edge.v1.EdgeInferenceConnectionDiscoveredModels:
+            description: EdgeInferenceConnectionDiscoveredModels is the last discovery result for one saved provider connection.
+            properties:
+                appId:
+                    description: The appId field.
+                    type: string
+                connectionId:
+                    description: The connection's catalog provider id (EdgeInferenceConnection.catalog_entry_id).
+                    type: string
+                discoveredAt:
+                    format: date-time
+                    type:
+                        - string
+                        - "null"
+                edgeId:
+                    description: The edgeId field.
+                    type: string
+                error:
+                    description: Set when the last attempt failed; models then keeps the last successful answer, if any.
+                    type: string
+                models:
+                    description: The models field.
+                    items:
+                        $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceDiscoveredModel'
+                    type:
+                        - array
+                        - "null"
+                recommendedCapableModelId:
+                    description: |-
+                        Id of the model C1 recommends as this provider's capable (most powerful, current-generation) model.
+                         Empty when there is no recommendation.
+                    type: string
+                recommendedEfficientModelId:
+                    description: |-
+                        Id of the model C1 recommends as this provider's fast, inexpensive everyday model.
+                         Empty when there is no recommendation.
+                    type: string
+            title: Edge Inference Connection Discovered Models
+            type: object
+            x-speakeasy-name-override: EdgeInferenceConnectionDiscoveredModels
         c1.api.edge.v1.EdgeInferenceCredentialFailurePolicy:
             description: The EdgeInferenceCredentialFailurePolicy message.
             properties:
@@ -26307,6 +27185,46 @@ components:
             title: Edge Inference Decision Judge
             type: object
             x-speakeasy-name-override: EdgeInferenceDecisionJudge
+        c1.api.edge.v1.EdgeInferenceDiscoveredModel:
+            description: EdgeInferenceDiscoveredModel is one model a target reported.
+            properties:
+                contextLength:
+                    description: Token limits the target reported. Zero means not reported.
+                    format: uint32
+                    type: integer
+                displayName:
+                    description: The displayName field.
+                    type: string
+                id:
+                    description: Upstream model id the target accepts.
+                    type: string
+                knownToC1:
+                    description: True when a C1 registered model already serves this id.
+                    type: boolean
+                maxOutputTokens:
+                    description: The maxOutputTokens field.
+                    format: uint32
+                    type: integer
+                registeredModelId:
+                    description: The registeredModelId field.
+                    type: string
+                suggestedMatchModelId:
+                    description: A registered model C1 believes is the same model; a suggestion only.
+                    type: string
+                vertexAvailability:
+                    description: |-
+                        Last check with the target's credential: available, not_found_or_not_enabled,
+                         forbidden, or unknown. Empty when not reported.
+                    type: string
+                vertexLaunchStage:
+                    description: 'Model Garden launch stage: GA, PUBLIC_PREVIEW, or EXPERIMENTAL, when reported.'
+                    type: string
+                vertexNeedsAccess:
+                    description: True when Model Garden lists a request-access step for the model.
+                    type: boolean
+            title: Edge Inference Discovered Model
+            type: object
+            x-speakeasy-name-override: EdgeInferenceDiscoveredModel
         c1.api.edge.v1.EdgeInferenceHandoffNotes:
             description: The EdgeInferenceHandoffNotes message.
             properties:
@@ -26724,6 +27642,7 @@ components:
                     description: |-
                         Empty only for credential-source targets on a route following a C1 tier; tier publication supplies
                          the model and validates the expanded target in full. Ordinary targets must supply a model.
+                         Vertex model IDs can contain up to 128 characters on each side of the slash.
                     type: string
                 upstreamPath:
                     description: The upstreamPath field.
@@ -26731,9 +27650,46 @@ components:
                 vaultBoundaryId:
                     description: The vaultBoundaryId field.
                     type: string
+                vertexChat:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceVertexChatConfig'
+                        - type: "null"
             title: Edge Inference Target
             type: object
             x-speakeasy-name-override: EdgeInferenceTarget
+        c1.api.edge.v1.EdgeInferenceTargetDiscoveredModels:
+            description: EdgeInferenceTargetDiscoveredModels is the last discovery result for one saved inference target.
+            properties:
+                appId:
+                    description: The appId field.
+                    type: string
+                discoveredAt:
+                    format: date-time
+                    type:
+                        - string
+                        - "null"
+                edgeId:
+                    description: The edgeId field.
+                    type: string
+                error:
+                    description: Set when the last attempt failed; models then keeps the last successful answer, if any.
+                    type: string
+                models:
+                    description: The models field.
+                    items:
+                        $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceDiscoveredModel'
+                    type:
+                        - array
+                        - "null"
+                routeId:
+                    description: The routeId field.
+                    type: string
+                targetId:
+                    description: The targetId field.
+                    type: string
+            title: Edge Inference Target Discovered Models
+            type: object
+            x-speakeasy-name-override: EdgeInferenceTargetDiscoveredModels
         c1.api.edge.v1.EdgeInferenceTierOption:
             description: EdgeInferenceTierOption is a C1 tier and the model it uses for the caller's tenant.
             properties:
@@ -26781,6 +27737,18 @@ components:
             title: Edge Inference Unserved Target
             type: object
             x-speakeasy-name-override: EdgeInferenceUnservedTarget
+        c1.api.edge.v1.EdgeInferenceVertexChatConfig:
+            description: EdgeInferenceVertexChatConfig selects the Google Cloud project and location for Vertex AI MaaS Chat.
+            properties:
+                location:
+                    description: Serving location. Only global is currently supported.
+                    type: string
+                projectId:
+                    description: ID of the serving project, which may differ from the service account's project.
+                    type: string
+            title: Edge Inference Vertex Chat Config
+            type: object
+            x-speakeasy-name-override: EdgeInferenceVertexChatConfig
         c1.api.edge.v1.EdgeIntegration:
             description: |
                 EdgeIntegration is reusable application-owned Edge capability configuration.
@@ -27675,6 +28643,24 @@ components:
                     oneOf:
                         - $ref: '#/components/schemas/c1.api.edge.v1.EdgeCapabilitySummary'
                         - type: "null"
+                discoveredConnectionModels:
+                    description: |-
+                        Models each saved provider connection reported through its Edge, as last discovered, including for an Edge
+                         that is off. Only suggestions. Empty unless model discovery is enabled for the tenant.
+                    items:
+                        $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceConnectionDiscoveredModels'
+                    type:
+                        - array
+                        - "null"
+                discoveredTargetModels:
+                    description: |-
+                        Models each saved inference target reported through its Edge, as last discovered. Only suggestions: an
+                         entry here does not change how a route is served. Empty unless model discovery is enabled for the tenant.
+                    items:
+                        $ref: '#/components/schemas/c1.api.edge.v1.EdgeInferenceTargetDiscoveredModels'
+                    type:
+                        - array
+                        - "null"
                 entries:
                     description: The entries field.
                     items:
@@ -27971,11 +28957,33 @@ components:
             title: Edge Service Preview Egress Rules Update Response
             type: object
             x-speakeasy-name-override: EdgeServicePreviewEgressRulesUpdateResponse
+        c1.api.edge.v1.EdgeServiceRefreshInferenceModelDiscoveryRequestInput:
+            description: EdgeServiceRefreshInferenceModelDiscoveryRequest identifies the Edge to refresh.
+            title: Edge Service Refresh Inference Model Discovery Request
+            type: object
+            x-speakeasy-name-override: EdgeServiceRefreshInferenceModelDiscoveryRequest
+        c1.api.edge.v1.EdgeServiceRefreshInferenceModelDiscoveryResponse:
+            description: EdgeServiceRefreshInferenceModelDiscoveryResponse reports the refresh outcome.
+            properties:
+                status:
+                    description: Whether a refresh started or was skipped.
+                    enum:
+                        - EDGE_INFERENCE_MODEL_DISCOVERY_STATUS_UNSPECIFIED
+                        - EDGE_INFERENCE_MODEL_DISCOVERY_STATUS_STARTED
+                        - EDGE_INFERENCE_MODEL_DISCOVERY_STATUS_ALREADY_RUNNING
+                        - EDGE_INFERENCE_MODEL_DISCOVERY_STATUS_NOT_APPLICABLE
+                        - EDGE_INFERENCE_MODEL_DISCOVERY_STATUS_COOLDOWN
+                    type: string
+                    x-speakeasy-unknown-values: allow
+            title: Edge Service Refresh Inference Model Discovery Response
+            type: object
+            x-speakeasy-name-override: EdgeServiceRefreshInferenceModelDiscoveryResponse
         c1.api.edge.v1.EdgeServiceUpdateRequestInput:
             description: |-
                 EdgeServiceUpdateRequest updates an existing Edge via update_mask. Editable
                  paths: mode, enabled_kinds, egress_rules, egress_unmatched_rule, egress_checks,
-                 credential_injections, inference_routes, allow_inference_bearer_tokens, egress_tls.
+                 credential_injections, inference_routes, inference_connections, allow_inference_bearer_tokens,
+                 egress_tls, response_inspection_profile.
                  The legacy inference mask may clear or replace one graph.
             properties:
                 edge:
@@ -28935,7 +29943,7 @@ components:
         c1.api.edge.v1.UsableEdge:
             description: |-
                 UsableEdge is the secret-free connection target authorized for the calling person.
-                 It excludes policy, routes, credential configuration, and administrative identities.
+                 It excludes policy, upstream targets, credential configuration, and administrative identities.
             properties:
                 allowInferenceBearerTokens:
                     description: |-
@@ -28958,6 +29966,16 @@ components:
                 id:
                     description: Identifier of this Edge.
                     type: string
+                inferenceRoutes:
+                    description: |-
+                        Inference routes (models) the caller can name on this Edge, in the Edge's
+                         route order. Set only when an inference resource is returned, and only while
+                         every route of the Edge is live; empty otherwise.
+                    items:
+                        $ref: '#/components/schemas/c1.api.edge.v1.UsableEdgeInferenceRoute'
+                    type:
+                        - array
+                        - "null"
                 tokenAudience:
                     description: Audience to use when exchanging a token for this Edge.
                     type: string
@@ -28968,6 +29986,54 @@ components:
             title: Usable Edge
             type: object
             x-speakeasy-name-override: UsableEdge
+        c1.api.edge.v1.UsableEdgeInferenceRoute:
+            description: |-
+                UsableEdgeInferenceRoute is the model-facing description of one live inference
+                 route. It carries no upstream provider, destination, or credential detail.
+            properties:
+                contextLength:
+                    description: |-
+                        Smallest non-zero context length, in tokens, declared by the route's
+                         upstream targets; any of them may serve a request. Zero when none declares one.
+                    format: uint32
+                    type: integer
+                followedTier:
+                    description: C1 tier this route follows; UNSPECIFIED when it follows none.
+                    enum:
+                        - EDGE_INFERENCE_TIER_UNSPECIFIED
+                        - EDGE_INFERENCE_TIER_FAST
+                        - EDGE_INFERENCE_TIER_BALANCED
+                        - EDGE_INFERENCE_TIER_BEST
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                nativeFormat:
+                    description: Request format the route accepts.
+                    enum:
+                        - EDGE_INFERENCE_NATIVE_FORMAT_UNSPECIFIED
+                        - EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_RESPONSES
+                        - EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_CHAT
+                        - EDGE_INFERENCE_NATIVE_FORMAT_ANTHROPIC_MESSAGES
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                publication:
+                    description: |-
+                        Which C1-published route of a followed tier this is; UNSPECIFIED for a
+                         tenant-authored route.
+                    enum:
+                        - EDGE_INFERENCE_ROUTE_PUBLICATION_UNSPECIFIED
+                        - EDGE_INFERENCE_ROUTE_PUBLICATION_TIER
+                        - EDGE_INFERENCE_ROUTE_PUBLICATION_MODEL_ALIAS
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                registryModelId:
+                    description: Registry model the route was built from; empty for a custom model.
+                    type: string
+                routeId:
+                    description: Route identifier, unique within its Edge. Send it as the request's model.
+                    type: string
+            title: Usable Edge Inference Route
+            type: object
+            x-speakeasy-name-override: UsableEdgeInferenceRoute
         c1.api.editor.v1.EditorMarker:
             description: The EditorMarker message.
             properties:
@@ -29184,6 +30250,30 @@ components:
             title: Access Conflict A Without B Match
             type: object
             x-speakeasy-name-override: AccessConflictAWithoutBMatch
+        c1.api.finding.v1.AccessConflictDutyMatch:
+            description: |-
+                AccessConflictDutyMatch is a duty in a conflict monitor's list that an
+                 entitlement is mapped to.
+            properties:
+                appId:
+                    description: |-
+                        The app that limits the duty in the list. Empty means entitlements of
+                         every app.
+                    type: string
+                dutyId:
+                    description: The identifier of the duty.
+                    type: string
+                precision:
+                    description: How tightly the entitlement is tied to the duty.
+                    enum:
+                        - DUTY_MAPPING_PRECISION_UNSPECIFIED
+                        - DUTY_MAPPING_PRECISION_EXACT
+                        - DUTY_MAPPING_PRECISION_INCLUSIVE
+                    type: string
+                    x-speakeasy-unknown-values: allow
+            title: Access Conflict Duty Match
+            type: object
+            x-speakeasy-name-override: AccessConflictDutyMatch
         c1.api.finding.v1.AccessConflictEntitlementPairMatch:
             description: |-
                 AccessConflictEntitlementPairMatch is the entitlement pair behind an
@@ -29217,6 +30307,14 @@ components:
                 This message contains a oneof named detail. Only a single field of the following list may be set at a time:
                   - monitorViolation
             properties:
+                groupAMatch:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.finding.v1.AccessConflictListMatch'
+                        - type: "null"
+                groupBMatch:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.finding.v1.AccessConflictListMatch'
+                        - type: "null"
                 monitorDisplayName:
                     description: The conflict monitor's display name when the finding was last observed.
                     type: string
@@ -29227,6 +30325,27 @@ components:
             title: Access Conflict Evidence
             type: object
             x-speakeasy-name-override: AccessConflictEvidence
+        c1.api.finding.v1.AccessConflictListMatch:
+            description: |-
+                AccessConflictListMatch is why an entitlement is in one of a conflict
+                 monitor's lists: added to the list directly, through duties in the list, or
+                 both.
+            properties:
+                direct:
+                    description: Whether the entitlement was added to the list directly.
+                    type: boolean
+                duties:
+                    description: |-
+                        The duties in the list that the entitlement is mapped to, ordered by duty
+                         ID, then app.
+                    items:
+                        $ref: '#/components/schemas/c1.api.finding.v1.AccessConflictDutyMatch'
+                    type:
+                        - array
+                        - "null"
+            title: Access Conflict List Match
+            type: object
+            x-speakeasy-name-override: AccessConflictListMatch
         c1.api.finding.v1.AccessConflictMonitorViolationEvidence:
             description: |-
                 AccessConflictMonitorViolationEvidence is the detail for an access-conflict
@@ -39443,6 +40562,185 @@ components:
             title: Local Directory Config Service Update Response
             type: object
             x-speakeasy-name-override: LocalDirectoryConfigServiceUpdateResponse
+        c1.api.local_directory.v1.LocalDirectoryMember:
+            description: LocalDirectoryMember represents a user account belonging to a local directory.
+            properties:
+                createdAt:
+                    format: date-time
+                    readOnly: true
+                    type:
+                        - string
+                        - "null"
+                directoryAppId:
+                    description: Identifier of the local directory this member belongs to. Read-only.
+                    readOnly: true
+                    type: string
+                displayName:
+                    description: Display name of the member. Read-only.
+                    readOnly: true
+                    type: string
+                email:
+                    description: Email address of the member. Read-only.
+                    readOnly: true
+                    type: string
+                enrolledCredentialTypes:
+                    description: Active sign-in credential types currently enrolled for this user. Read-only.
+                    items:
+                        enum:
+                            - CREDENTIAL_TYPE_UNSPECIFIED
+                            - CREDENTIAL_TYPE_PASSKEY
+                            - CREDENTIAL_TYPE_PASSWORD
+                            - CREDENTIAL_TYPE_TOTP
+                            - CREDENTIAL_TYPE_EMAIL_OTP
+                            - CREDENTIAL_TYPE_RECOVERY_CODE
+                            - CREDENTIAL_TYPE_DELEGATED_GOOGLE
+                            - CREDENTIAL_TYPE_DELEGATED_MICROSOFT
+                            - CREDENTIAL_TYPE_UPSTREAM_IDP
+                        type: string
+                        x-speakeasy-unknown-values: allow
+                    readOnly: true
+                    type:
+                        - array
+                        - "null"
+                id:
+                    description: Unique identifier for the member account within the local directory. Read-only.
+                    readOnly: true
+                    type: string
+                status:
+                    description: Status of the member's account in this local directory. Read-only.
+                    enum:
+                        - LOCAL_DIRECTORY_MEMBER_STATUS_UNSPECIFIED
+                        - LOCAL_DIRECTORY_MEMBER_STATUS_ENABLED
+                        - LOCAL_DIRECTORY_MEMBER_STATUS_DISABLED
+                    readOnly: true
+                    type: string
+                    x-speakeasy-unknown-values: allow
+                updatedAt:
+                    format: date-time
+                    readOnly: true
+                    type:
+                        - string
+                        - "null"
+                userEnabled:
+                    description: |-
+                        Whether the canonical ConductorOne user is enabled. A member disabled in this local
+                         directory may remain enabled if another directory source keeps the user enabled. Read-only.
+                    readOnly: true
+                    type: boolean
+                userId:
+                    description: Canonical ConductorOne user identifier associated with this member. Read-only.
+                    readOnly: true
+                    type: string
+            title: Local Directory Member
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMember
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceDisableRequestInput:
+            description: LocalDirectoryMemberServiceDisableRequest identifies a local directory member to disable.
+            title: Local Directory Member Service Disable Request
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceDisableRequest
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceDisableResponse:
+            description: LocalDirectoryMemberServiceDisableResponse returns the updated local directory member.
+            properties:
+                member:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMember'
+                        - type: "null"
+            title: Local Directory Member Service Disable Response
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceDisableResponse
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceEnableRequestInput:
+            description: LocalDirectoryMemberServiceEnableRequest identifies a local directory member to re-enable.
+            title: Local Directory Member Service Enable Request
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceEnableRequest
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceEnableResponse:
+            description: LocalDirectoryMemberServiceEnableResponse returns the updated local directory member.
+            properties:
+                member:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMember'
+                        - type: "null"
+            title: Local Directory Member Service Enable Response
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceEnableResponse
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceGetResponse:
+            description: LocalDirectoryMemberServiceGetResponse returns the requested local directory member.
+            properties:
+                member:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMember'
+                        - type: "null"
+            title: Local Directory Member Service Get Response
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceGetResponse
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceResetSignInRequestInput:
+            description: LocalDirectoryMemberServiceResetSignInRequest identifies a local directory member whose sign-in credentials should be reset.
+            title: Local Directory Member Service Reset Sign In Request
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceResetSignInRequest
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceResetSignInResponse:
+            description: LocalDirectoryMemberServiceResetSignInResponse returns the one-time setup link generated for the reset member.
+            properties:
+                expiresAt:
+                    format: date-time
+                    type:
+                        - string
+                        - "null"
+                resetUrl:
+                    description: One-time setup URL the member opens to enroll new sign-in credentials. Returned only here; ConductorOne stores only a hash of its secret.
+                    type: string
+                setupId:
+                    description: Unique identifier of the account setup session created for re-enrollment.
+                    type: string
+            title: Local Directory Member Service Reset Sign In Response
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceResetSignInResponse
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceSearchRequest:
+            description: LocalDirectoryMemberServiceSearchRequest searches members belonging to a local directory.
+            properties:
+                directoryAppId:
+                    description: Identifier of the local directory whose members to search.
+                    type: string
+                pageSize:
+                    description: Maximum number of members to return per page (0 uses the server default; max 100).
+                    format: int32
+                    type: integer
+                pageToken:
+                    description: Pagination token returned by a previous Search response.
+                    type: string
+                query:
+                    description: Optional search query matching member display name or email.
+                    type: string
+                statusFilter:
+                    description: Optional filter by member status in this local directory.
+                    enum:
+                        - LOCAL_DIRECTORY_MEMBER_STATUS_UNSPECIFIED
+                        - LOCAL_DIRECTORY_MEMBER_STATUS_ENABLED
+                        - LOCAL_DIRECTORY_MEMBER_STATUS_DISABLED
+                    type: string
+                    x-speakeasy-unknown-values: allow
+            required:
+                - directoryAppId
+            title: Local Directory Member Service Search Request
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceSearchRequest
+        c1.api.local_directory.v1.LocalDirectoryMemberServiceSearchResponse:
+            description: LocalDirectoryMemberServiceSearchResponse returns a page of local directory members.
+            properties:
+                list:
+                    description: Members matching the search request.
+                    items:
+                        $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMember'
+                    type:
+                        - array
+                        - "null"
+                nextPageToken:
+                    description: Pagination token to retrieve the next page of results, or empty when no more results exist.
+                    type: string
+            title: Local Directory Member Service Search Response
+            type: object
+            x-speakeasy-name-override: LocalDirectoryMemberServiceSearchResponse
         c1.api.local_directory.v1.LocalUserInvitation:
             description: LocalUserInvitation is the public representation of a per-directory user invitation.
             properties:
@@ -43608,8 +44906,21 @@ components:
                 displayName:
                     description: The displayName field.
                     type: string
+                fixedArgs:
+                    additionalProperties: true
+                    type:
+                        - object
+                        - "null"
+                fixedArgumentDisplayNames:
+                    additionalProperties:
+                        type: string
+                    description: Connector display labels for fixed arguments, keyed by argument name.
+                    type: object
                 id:
                     description: The id field.
+                    type: string
+                inputConfigurationHash:
+                    description: The inputConfigurationHash field.
                     type: string
                 maxDuration:
                     format: duration
@@ -43633,6 +44944,13 @@ components:
                          another user's app account.
                     items:
                         type: string
+                    type:
+                        - array
+                        - "null"
+                requesterArguments:
+                    description: The requesterArguments field.
+                    items:
+                        $ref: '#/components/schemas/c1.api.credentialvending.v1.CredentialRequesterArgumentView'
                     type:
                         - array
                         - "null"
@@ -43789,7 +45107,7 @@ components:
             description: The RequestCatalogExpandMask includes the paths in the catalog view to expand in the return value of this call.
             properties:
                 paths:
-                    description: An array of paths to be expanded in the response. May be any combination of "*", "created_by_user_id", "app_ids", and "access_entitlements".
+                    description: An array of paths to be expanded in the response. May be any combination of "*", "created_by_user_id", and "access_entitlements".
                     items:
                         type: string
                     type:
@@ -49053,7 +50371,11 @@ components:
             type: object
             x-speakeasy-name-override: Allow
         c1.api.sign_in_policy.v1.ChallengeRequired:
-            description: ChallengeRequired asks for an additional factor before the sign-in completes.
+            deprecated: true
+            description: |-
+                ChallengeRequired asks for an additional factor before the sign-in completes.
+
+                 Deprecated: Sign-in policies use Allow with a floor_level or Deny.
             properties:
                 types:
                     description: The credential types that may satisfy the challenge.
@@ -49089,7 +50411,11 @@ components:
             type: object
             x-speakeasy-name-override: Deny
         c1.api.sign_in_policy.v1.EnrollmentRequired:
-            description: EnrollmentRequired tells the user to enroll a credential before continuing.
+            deprecated: true
+            description: |-
+                EnrollmentRequired tells the user to enroll a credential before continuing.
+
+                 Deprecated: Sign-in policies use Allow with a floor_level or Deny.
             properties:
                 credentialTypes:
                     description: |-
@@ -49116,7 +50442,9 @@ components:
             x-speakeasy-name-override: EnrollmentRequired
         c1.api.sign_in_policy.v1.PolicyOutcome:
             description: |
-                PolicyOutcome is the effect of a matched rule. Exactly one kind is set.
+                PolicyOutcome is the effect of a matched rule. Sign-in policies accept Allow
+                 or Deny; the runtime derives any required second-factor challenge or
+                 self-enrollment handoff from Allow.floor_level.
 
                 This message contains a oneof named kind. Only a single field of the following list may be set at a time:
                   - allow
@@ -49264,6 +50592,11 @@ components:
                     type:
                         - array
                         - "null"
+                selfEnrollmentWindow:
+                    format: duration
+                    type:
+                        - string
+                        - "null"
                 updatedAt:
                     format: date-time
                     readOnly: true
@@ -49341,6 +50674,11 @@ components:
                         $ref: '#/components/schemas/c1.api.sign_in_policy.v1.PolicyRule'
                     type:
                         - array
+                        - "null"
+                selfEnrollmentWindow:
+                    format: duration
+                    type:
+                        - string
                         - "null"
             required:
                 - displayName
@@ -49459,7 +50797,11 @@ components:
             type: object
             x-speakeasy-name-override: SignInPolicyServiceUpdateResponse
         c1.api.sign_in_policy.v1.StepUpRequired:
-            description: StepUpRequired demands a stronger re-authentication before access is granted.
+            deprecated: true
+            description: |-
+                StepUpRequired demands a stronger re-authentication before access is granted.
+
+                 Deprecated: Sign-in policies use Allow with a floor_level or Deny.
             properties:
                 level:
                     description: The assurance level the step-up must reach.
@@ -53425,6 +54767,12 @@ components:
                 pageToken:
                     description: The pageToken field.
                     type: string
+                resumeStoredCheckpoint:
+                    description: |-
+                        Resume the stored checkpoint for the requested direction; omit filters and page_token.
+                         Checkpoints are scoped to the authenticated principal and saved on a
+                         best-effort basis; resuming may replay events if the latest save failed.
+                    type: boolean
                 since:
                     format: date-time
                     type:
@@ -53465,6 +54813,11 @@ components:
                         - "null"
                 nextPageToken:
                     description: The nextPageToken field.
+                    type: string
+                pollingCheckpoint:
+                    description: |-
+                        Resume polling from this position, including after an empty page.
+                         Unlike next_page_token, this does not indicate more results in this traversal.
                     type: string
             title: System Log Service List Events Response
             type: object
@@ -53675,6 +55028,12 @@ components:
                     readOnly: true
                     type:
                         - string
+                        - "null"
+                fixedArgs:
+                    additionalProperties: true
+                    readOnly: true
+                    type:
+                        - object
                         - "null"
                 identityAppUserId:
                     description: The app user tying the recipient to the connector identity.
@@ -54877,6 +56236,33 @@ components:
             title: Task Actions Service Update Request Data Request
             type: object
             x-speakeasy-name-override: TaskActionsServiceUpdateRequestDataRequest
+        c1.api.task.v1.TaskAttention:
+            description: Why an open task cannot progress without intervention.
+            properties:
+                attentionAt:
+                    format: date-time
+                    readOnly: true
+                    type:
+                        - string
+                        - "null"
+                cause:
+                    description: Why the task cannot progress.
+                    enum:
+                        - TASK_ATTENTION_CAUSE_UNSPECIFIED
+                        - TASK_ATTENTION_CAUSE_FAILED
+                        - TASK_ATTENTION_CAUSE_NO_ASSIGNEE
+                        - TASK_ATTENTION_CAUSE_WAITING_ON_INTEGRATION
+                        - TASK_ATTENTION_CAUSE_WAITING_FOR_ACCOUNT
+                        - TASK_ATTENTION_CAUSE_WAITING_ON_LOCK
+                        - TASK_ATTENTION_CAUSE_MULTIPLE_APP_ACCOUNTS
+                        - TASK_ATTENTION_CAUSE_SUBJECT_DELETED
+                        - TASK_ATTENTION_CAUSE_WAITING_ON_EXTERNAL_TICKET
+                    readOnly: true
+                    type: string
+                    x-speakeasy-unknown-values: allow
+            title: Task Attention
+            type: object
+            x-speakeasy-name-override: TaskAttention
         c1.api.task.v1.TaskAuditAccessRequestOutcome:
             description: The TaskAuditAccessRequestOutcome message.
             properties:
@@ -56404,7 +57790,7 @@ components:
             description: The task expand mask is an array of strings that specifes the related objects the requester wishes to have returned when making a request where the expand mask is part of the input. Use '*' to view all possible responses.
             properties:
                 paths:
-                    description: A list of paths to expand in the response. May be any combination of "*", "access_review_id", "user_id", "created_by_user_id", "app_id", "app_user_id", "app_entitlement_ids", "step_approver_ids", "approver_ids", "identity_user_id", "insight_ids", "app_user_last_usage", "entitlement_scope_bindings", "scope_role_resources", and "resource".
+                    description: A list of paths to expand in the response. May be any combination of "*", "access_review_id", "user_id", "created_by_user_id", "app_id", "app_user_id", "app_entitlement_ids", "step_approver_ids", "approver_ids", "identity_user_id", "insight_ids", "app_user_last_usage", "entitlement_scope_bindings", "scope_role_resources", "resource", and "credential_issue".
                     items:
                         type: string
                     type:
@@ -56643,6 +58029,24 @@ components:
                     type:
                         - array
                         - "null"
+                attentionCauses:
+                    description: Only stuck tasks with any of these causes. Empty applies no filter. Requires a super admin.
+                    items:
+                        enum:
+                            - TASK_ATTENTION_CAUSE_UNSPECIFIED
+                            - TASK_ATTENTION_CAUSE_FAILED
+                            - TASK_ATTENTION_CAUSE_NO_ASSIGNEE
+                            - TASK_ATTENTION_CAUSE_WAITING_ON_INTEGRATION
+                            - TASK_ATTENTION_CAUSE_WAITING_FOR_ACCOUNT
+                            - TASK_ATTENTION_CAUSE_WAITING_ON_LOCK
+                            - TASK_ATTENTION_CAUSE_MULTIPLE_APP_ACCOUNTS
+                            - TASK_ATTENTION_CAUSE_SUBJECT_DELETED
+                            - TASK_ATTENTION_CAUSE_WAITING_ON_EXTERNAL_TICKET
+                        type: string
+                        x-speakeasy-unknown-values: allow
+                    type:
+                        - array
+                        - "null"
                 certifyOutcomes:
                     description: Search tasks by certify outcome
                     items:
@@ -56747,6 +58151,9 @@ components:
                     type:
                         - array
                         - "null"
+                needsAttention:
+                    description: When true, only open tasks that are stuck. False applies no filter. Requires a super admin.
+                    type: boolean
                 olderThanDuration:
                     format: duration
                     type:
@@ -57704,8 +59111,18 @@ components:
                     description: JSONPATH expression indicating the location of the ApproverUsers objects in the expanded array. These are the users who have approved or denied this task.
                     readOnly: true
                     type: string
+                attention:
+                    oneOf:
+                        - $ref: '#/components/schemas/c1.api.task.v1.TaskAttention'
+                        - type: "null"
                 createdByUserPath:
                     description: JSONPATH expression indicating the location of the object of the User that created the ticket in the expanded array
+                    readOnly: true
+                    type: string
+                credentialIssuePath:
+                    description: |-
+                        JSONPath locating the CredentialIssueView in the response's expanded array.
+                         Present when credential_issue expansion is requested for a credential-issuance task.
                     readOnly: true
                     type: string
                 entitlementsPath:
@@ -58678,6 +60095,10 @@ components:
                     type:
                         - array
                         - "null"
+                mergedIntoUserId:
+                    description: The ID of the user this user was merged into. Set only on a deleted user that was merged into another user.
+                    readOnly: true
+                    type: string
                 origin:
                     description: The origin of the user, describing who owns the user's lifecycle.
                     enum:
@@ -64231,10 +65652,42 @@ paths:
                 - AppUsers
             x-speakeasy-group: AppUser
             x-speakeasy-name-override: ListAppUserCredentials
+    /api/v1/apps/{app_id}/app_users/{app_user_id}/sources:
+        get:
+            description: List the records that make up an account, with why each record is on the account.
+            operationId: c1.api.app.v1.AppUserMergeRulesService.ListSources
+            parameters:
+                - in: path
+                  name: app_id
+                  required: true
+                  schema:
+                    description: The ID of the application.
+                    type: string
+                - in: path
+                  name: app_user_id
+                  required: true
+                  schema:
+                    description: The ID of the account.
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.app.v1.AppUserMergeRulesServiceListSourcesResponse'
+                    description: The AppUserMergeRulesServiceListSourcesResponse message contains the records that make up an account.
+            summary: List Sources
+            tags:
+                - App Account Merge Rules
+            x-speakeasy-group: AppUserMergeRules
+            x-speakeasy-name-override: ListSources
+            x-stability-level: draft
     /api/v1/apps/{app_id}/app_users/{target_app_user_id}/merge:
         post:
+            deprecated: true
             description: |-
-                Merge one app user (the source) into another app user in the same app (the target).
+                This endpoint is deprecated and will be removed. Manual app user merges are moving to merge plans.
+                 Merge one app user (the source) into another app user in the same app (the target).
                  The source's connector and external source records, and its lookup bindings, move to
                  the target in one transaction. Grants, owners, and the target's identity user binding
                  stay as they are. The source is removed by the next uplift. A merge cannot be undone.
@@ -64269,6 +65722,7 @@ paths:
                 - AppUsers
             x-speakeasy-group: AppUser
             x-speakeasy-name-override: Merge
+            x-sunset: "2027-03-01"
     /api/v1/apps/{app_id}/authzen_policies:
         get:
             description: |-
@@ -66591,6 +68045,40 @@ paths:
                 - Edge
             x-speakeasy-group: Edge
             x-speakeasy-name-override: Create
+    /api/v1/apps/{app_id}/edges/{edge_id}/inference/model-discovery/refresh:
+        post:
+            description: RefreshInferenceModelDiscovery requests updated model suggestions for an Edge's saved inference configuration.
+            operationId: c1.api.edge.v1.EdgeService.RefreshInferenceModelDiscovery
+            parameters:
+                - in: path
+                  name: app_id
+                  required: true
+                  schema:
+                    description: Application owning the Edge.
+                    type: string
+                - in: path
+                  name: edge_id
+                  required: true
+                  schema:
+                    description: Edge to refresh.
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.edge.v1.EdgeServiceRefreshInferenceModelDiscoveryRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.edge.v1.EdgeServiceRefreshInferenceModelDiscoveryResponse'
+                    description: EdgeServiceRefreshInferenceModelDiscoveryResponse reports the refresh outcome.
+            summary: Refresh Inference Model Discovery
+            tags:
+                - Edge
+            x-speakeasy-group: Edge
+            x-speakeasy-name-override: RefreshInferenceModelDiscovery
     /api/v1/apps/{app_id}/edges/{id}:
         delete:
             description: |-
@@ -67898,6 +69386,9 @@ paths:
             description: |-
                 Update an existing app entitlement configuration rule. The app_id field is
                  immutable; moving a rule between apps is modeled as delete + create.
+                 Without update_mask, every writable field is replaced by the request value,
+                 so omitted fields are cleared. Set update_mask to change only the listed
+                 fields.
             operationId: c1.api.app.v1.AppEntitlementRoutingRuleService.UpdateAppEntitlementRoutingRule
             parameters:
                 - in: path
@@ -68879,7 +70370,10 @@ paths:
             x-speakeasy-name-override: Remove
     /api/v1/apps/{app_id}/entitlements/{id}:
         delete:
-            description: Delete an app entitlement by ID.
+            description: |-
+                Delete an app entitlement by ID. Returns 404 Not Found when the app has no
+                 entitlement with that ID. Deleting an entitlement that is already deleted
+                 succeeds and changes nothing.
             operationId: c1.api.app.v1.AppEntitlements.Delete
             parameters:
                 - in: path
@@ -73022,6 +74516,29 @@ paths:
                 - Automations
             x-speakeasy-group: AutomationExecutionActions
             x-speakeasy-name-override: TerminateAutomation
+    /api/v1/automation_executions/actions/retry:
+        post:
+            description: |-
+                Retry failed automation executions from the step that failed, without re-running steps that already succeeded.
+                 Executions that are not in a failed state are skipped and reported in the response. Retries run asynchronously.
+            operationId: c1.api.automations.v1.AutomationExecutionActionsService.RetryAutomationExecutions
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.automations.v1.RetryAutomationExecutionsRequest'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.automations.v1.RetryAutomationExecutionsResponse'
+                    description: Successful response
+            summary: Retry Automation Executions
+            tags:
+                - Automations
+            x-speakeasy-group: AutomationExecutionActions
+            x-speakeasy-name-override: RetryAutomationExecutions
     /api/v1/automations:
         get:
             description: List all automations in the tenant with pagination support.
@@ -73881,7 +75398,9 @@ paths:
             x-speakeasy-name-override: Update
     /api/v1/catalogs/{request_catalog_id}/bundle_automation:
         delete:
-            description: Delete the bundle automation rule for a catalog, stopping automatic membership syncing.
+            description: |-
+                Delete the bundle automation rule for a catalog, stopping automatic membership syncing.
+                 A deleted bundle automation is no longer returned or reconciled; set it again to create a new one.
             operationId: c1.api.requestcatalog.v1.RequestCatalogManagementService.DeleteBundleAutomation
             parameters:
                 - in: path
@@ -73912,7 +75431,7 @@ paths:
             x-speakeasy-group: RequestCatalogManagement
             x-speakeasy-name-override: DeleteBundleAutomation
         get:
-            description: Get bundle automation
+            description: Get bundle automation. A deleted bundle automation is returned as if it had never been created.
             operationId: c1.api.requestcatalog.v1.RequestCatalogManagementService.GetBundleAutomation
             parameters:
                 - in: path
@@ -73939,7 +75458,9 @@ paths:
             x-speakeasy-group: RequestCatalogManagement
             x-speakeasy-name-override: GetBundleAutomation
         post:
-            description: Create or update the bundle automation rule for a catalog that automatically syncs catalog membership.
+            description: |-
+                Create or update the bundle automation rule for a catalog that automatically syncs catalog membership.
+                 Setting a deleted bundle automation creates it again as a new bundle automation.
             operationId: c1.api.requestcatalog.v1.RequestCatalogManagementService.SetBundleAutomation
             parameters:
                 - in: path
@@ -75476,9 +76997,12 @@ paths:
     /api/v1/edges/usable:
         get:
             description: |-
-                List connection targets the calling person can currently use, without
-                 administrative configuration. Supports the person's own human session
-                 and device DPoP session; service principals are refused.
+                List connection targets, including live inference routes, the calling
+                 person can currently use, without administrative configuration. Accepts
+                 any API token acting for an enabled human user, whatever flow issued it
+                 (browser login, device, OAuth client, or personal client credentials);
+                 grants are evaluated as that person's own session. Service principals and
+                 other non-human users are refused. Listing grants nothing.
             operationId: c1.api.edge.v1.EdgeService.ListUsableEdges
             parameters:
                 - in: query
@@ -79586,6 +81110,141 @@ paths:
                 - Local Directory
             x-speakeasy-group: LocalUserInvitation
             x-speakeasy-name-override: Revoke
+    /api/v1/local-directory-configs/{directory_app_id}/members/{member_id}:
+        get:
+            description: Get returns a single member of a local directory.
+            operationId: c1.api.local_directory.v1.LocalDirectoryMemberService.Get
+            parameters:
+                - in: path
+                  name: directory_app_id
+                  required: true
+                  schema:
+                    description: Identifier of the local directory the member belongs to.
+                    type: string
+                - in: path
+                  name: member_id
+                  required: true
+                  schema:
+                    description: Identifier of the member account within the local directory.
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceGetResponse'
+                    description: LocalDirectoryMemberServiceGetResponse returns the requested local directory member.
+            summary: Get
+            tags:
+                - Local Directory
+            x-speakeasy-group: LocalDirectoryMember
+            x-speakeasy-name-override: Get
+    /api/v1/local-directory-configs/{directory_app_id}/members/{member_id}/disable:
+        post:
+            description: |-
+                Disable disables a member's account in this local directory. If no other directory source
+                 keeps the user enabled, the user is disabled and active sessions are revoked.
+            operationId: c1.api.local_directory.v1.LocalDirectoryMemberService.Disable
+            parameters:
+                - in: path
+                  name: directory_app_id
+                  required: true
+                  schema:
+                    description: Identifier of the local directory the member belongs to.
+                    type: string
+                - in: path
+                  name: member_id
+                  required: true
+                  schema:
+                    description: Identifier of the member account to disable.
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceDisableRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceDisableResponse'
+                    description: LocalDirectoryMemberServiceDisableResponse returns the updated local directory member.
+            summary: Disable
+            tags:
+                - Local Directory
+            x-speakeasy-group: LocalDirectoryMember
+            x-speakeasy-name-override: Disable
+    /api/v1/local-directory-configs/{directory_app_id}/members/{member_id}/enable:
+        post:
+            description: Enable re-enables a disabled member's account in this local directory.
+            operationId: c1.api.local_directory.v1.LocalDirectoryMemberService.Enable
+            parameters:
+                - in: path
+                  name: directory_app_id
+                  required: true
+                  schema:
+                    description: Identifier of the local directory the member belongs to.
+                    type: string
+                - in: path
+                  name: member_id
+                  required: true
+                  schema:
+                    description: Identifier of the member account to re-enable.
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceEnableRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceEnableResponse'
+                    description: LocalDirectoryMemberServiceEnableResponse returns the updated local directory member.
+            summary: Enable
+            tags:
+                - Local Directory
+            x-speakeasy-group: LocalDirectoryMember
+            x-speakeasy-name-override: Enable
+    /api/v1/local-directory-configs/{directory_app_id}/members/{member_id}/reset-sign-in:
+        post:
+            description: |-
+                ResetSignIn revokes a local directory member's existing native sign-in credentials and active sessions,
+                 and returns a one-time setup link for re-enrolling credentials.
+            operationId: c1.api.local_directory.v1.LocalDirectoryMemberService.ResetSignIn
+            parameters:
+                - in: path
+                  name: directory_app_id
+                  required: true
+                  schema:
+                    description: Identifier of the local directory the member belongs to.
+                    type: string
+                - in: path
+                  name: member_id
+                  required: true
+                  schema:
+                    description: Identifier of the member account whose sign-in credentials will be reset.
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceResetSignInRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceResetSignInResponse'
+                    description: LocalDirectoryMemberServiceResetSignInResponse returns the one-time setup link generated for the reset member.
+            summary: Reset Sign In
+            tags:
+                - Local Directory
+            x-speakeasy-group: LocalDirectoryMember
+            x-speakeasy-name-override: ResetSignIn
     /api/v1/mcp_server_catalog:
         get:
             description: ListCatalog returns all available MCP server catalog entries.
@@ -79762,6 +81421,127 @@ paths:
                 - MCP Toolsets
             x-speakeasy-group: MCPAccessProfile
             x-speakeasy-name-override: SearchAccessProfiles
+    /api/v1/my-credentials:
+        get:
+            description: List returns the authenticated user's enrolled native sign-in credentials and self-management capabilities.
+            operationId: c1.api.credential.v1.MyCredentialsService.List
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceListResponse'
+                    description: MyCredentialsServiceListResponse returns the authenticated user's credentials and self-management capabilities.
+            summary: List
+            tags:
+                - My Credentials
+            x-speakeasy-group: MyCredentials
+            x-speakeasy-name-override: List
+    /api/v1/my-credentials/{credential_id}:
+        delete:
+            description: Delete revokes an enrolled credential when anti-lockout policy permits. Requires an interactive browser sign-in within the last five minutes; delegated credentials cannot revoke sign-in methods.
+            operationId: c1.api.credential.v1.MyCredentialsService.Delete
+            parameters:
+                - in: path
+                  name: credential_id
+                  required: true
+                  schema:
+                    description: Identifier of the credential to revoke.
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceDeleteRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceDeleteResponse'
+                    description: MyCredentialsServiceDeleteResponse is returned when the credential has been revoked.
+            summary: Delete
+            tags:
+                - My Credentials
+            x-speakeasy-group: MyCredentials
+            x-speakeasy-name-override: Delete
+        patch:
+            description: Update changes an enrolled credential's display name using an update mask. Requires an interactive browser sign-in within the last five minutes; delegated credentials cannot update sign-in methods.
+            operationId: c1.api.credential.v1.MyCredentialsService.Update
+            parameters:
+                - in: path
+                  name: credential_id
+                  required: true
+                  schema:
+                    description: Unique identifier for this credential. Read-only.
+                    readOnly: true
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceUpdateRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceUpdateResponse'
+                    description: MyCredentialsServiceUpdateResponse returns the updated credential.
+            summary: Update
+            tags:
+                - My Credentials
+            x-speakeasy-group: MyCredentials
+            x-speakeasy-name-override: Update
+    /api/v1/my-credentials/enrollments:
+        post:
+            description: StartEnrollment starts enrolling a new passkey or authenticator app. Requires an interactive browser sign-in within the last five minutes; delegated credentials cannot enroll sign-in methods.
+            operationId: c1.api.credential.v1.MyCredentialsService.StartEnrollment
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceStartEnrollmentRequest'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceStartEnrollmentResponse'
+                    description: MyCredentialsServiceStartEnrollmentResponse returns the ceremony identifier and enrollment challenge.
+            summary: Start Enrollment
+            tags:
+                - My Credentials
+            x-speakeasy-group: MyCredentials
+            x-speakeasy-name-override: StartEnrollment
+    /api/v1/my-credentials/enrollments/{ceremony_id}/finish:
+        post:
+            description: FinishEnrollment verifies and saves the new credential. Requires the same interactive browser session that started enrollment and a sign-in within the last five minutes.
+            operationId: c1.api.credential.v1.MyCredentialsService.FinishEnrollment
+            parameters:
+                - in: path
+                  name: ceremony_id
+                  required: true
+                  schema:
+                    description: Ceremony identifier returned by StartEnrollment.
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceFinishEnrollmentRequestInput'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.credential.v1.MyCredentialsServiceFinishEnrollmentResponse'
+                    description: MyCredentialsServiceFinishEnrollmentResponse returns the newly enrolled credential.
+            summary: Finish Enrollment
+            tags:
+                - My Credentials
+            x-speakeasy-group: MyCredentials
+            x-speakeasy-name-override: FinishEnrollment
     /api/v1/policies:
         get:
             description: List policies.
@@ -81719,6 +83499,27 @@ paths:
                 - Local Directory
             x-speakeasy-group: LocalUserInvitation
             x-speakeasy-name-override: Search
+    /api/v1/search/local-directory-members:
+        post:
+            description: Search lists or searches members of a local directory.
+            operationId: c1.api.local_directory.v1.LocalDirectoryMemberService.Search
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceSearchRequest'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.local_directory.v1.LocalDirectoryMemberServiceSearchResponse'
+                    description: LocalDirectoryMemberServiceSearchResponse returns a page of local directory members.
+            summary: Search
+            tags:
+                - Local Directory
+            x-speakeasy-group: LocalDirectoryMember
+            x-speakeasy-name-override: Search
     /api/v1/search/my_virtual_mcp_servers:
         post:
             description: |-
@@ -82318,6 +84119,53 @@ paths:
                 outputs:
                     nextCursor: $.nextPageToken
                 type: cursor
+    /api/v1/search/virtual_mcp_servers:
+        post:
+            description: |-
+                Search the tenant's Virtual MCP Servers by text, state, source, and
+                 connection requirements. Results are ordered by display name and ID and
+                 may briefly lag recent writes.
+            operationId: c1.api.ai_governance.v1.VirtualMCPServerService.Search
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/c1.api.ai_governance.v1.VirtualMCPServerServiceSearchRequest'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.ai_governance.v1.VirtualMCPServerServiceSearchResponse'
+                    description: |-
+                        VirtualMCPServerServiceSearchResponse contains one page of matching Virtual
+                         MCP Servers, ordered by display name and then ID.
+            summary: Search
+            tags:
+                - Virtual MCP Servers
+            x-speakeasy-group: VirtualMCPServer
+            x-speakeasy-name-override: Search
+    /api/v1/search/virtual_mcp_servers/summary:
+        get:
+            description: |-
+                Summary returns tenant-wide Virtual MCP Server counts, the number of users
+                 with access, and the distinct mapped sources in use. Values may briefly lag
+                 recent writes.
+            operationId: c1.api.ai_governance.v1.VirtualMCPServerService.Summary
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/c1.api.ai_governance.v1.VirtualMCPServerServiceSummaryResponse'
+                    description: |-
+                        VirtualMCPServerServiceSummaryResponse contains tenant-wide counts for
+                         Virtual MCP Servers that are not deleted.
+            summary: Summary
+            tags:
+                - Virtual MCP Servers
+            x-speakeasy-group: VirtualMCPServer
+            x-speakeasy-name-override: Summary
     /api/v1/search/webhooks:
         post:
             description: Search for webhook subscriptions by query string or specific webhook references.
@@ -85522,6 +87370,9 @@ paths:
 
                  This endpoint should be used to synchronize the
                  system log events to external systems.
+                 Events are ordered by event ID and may be replayed; consumers should
+                 deduplicate by event ID. Events that arrive after the visibility horizon
+                 and behind a saved cursor can be missed.
             operationId: c1.api.systemlog.v1.SystemLogService.ListEvents
             requestBody:
                 content:
@@ -87472,7 +89323,9 @@ paths:
             x-speakeasy-name-override: Update
     /api/v1/webhooks/{id}/test:
         post:
-            description: Send a sample event to the webhook URL to verify that the endpoint is reachable and responding correctly.
+            description: |-
+                Send a sample event to the webhook URL to verify that the endpoint is reachable and responding correctly.
+                 Returns FAILED_PRECONDITION if the webhook has been deleted, and NOT_FOUND if the webhook does not exist.
             operationId: c1.api.webhooks.v1.WebhooksService.Test
             parameters:
                 - in: path

@@ -316,6 +316,9 @@ func main() {
 
 Update an existing app entitlement configuration rule. The app_id field is
  immutable; moving a rule between apps is modeled as delete + create.
+ Without update_mask, every writable field is replaced by the request value,
+ so omitted fields are cleared. Set update_mask to change only the listed
+ fields.
 
 ### Example Usage
 

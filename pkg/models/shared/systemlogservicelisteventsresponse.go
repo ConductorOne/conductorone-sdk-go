@@ -8,6 +8,9 @@ type SystemLogServiceListEventsResponse struct {
 	List []map[string]any `json:"list,omitempty"`
 	// The nextPageToken field.
 	NextPageToken *string `json:"nextPageToken,omitempty"`
+	// Resume polling from this position, including after an empty page.
+	//  Unlike next_page_token, this does not indicate more results in this traversal.
+	PollingCheckpoint *string `json:"pollingCheckpoint,omitempty"`
 }
 
 func (s *SystemLogServiceListEventsResponse) GetList() []map[string]any {
@@ -22,4 +25,11 @@ func (s *SystemLogServiceListEventsResponse) GetNextPageToken() *string {
 		return nil
 	}
 	return s.NextPageToken
+}
+
+func (s *SystemLogServiceListEventsResponse) GetPollingCheckpoint() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PollingCheckpoint
 }

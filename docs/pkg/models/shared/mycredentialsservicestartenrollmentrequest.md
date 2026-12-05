@@ -1,0 +1,10 @@
+# MyCredentialsServiceStartEnrollmentRequest
+
+MyCredentialsServiceStartEnrollmentRequest begins enrolling a new native sign-in credential.
+
+
+## Fields
+
+| Field                                                                                                                                                     | Type                                                                                                                                                      | Required                                                                                                                                                  | Description                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CredentialType`                                                                                                                                          | [shared.MyCredentialsServiceStartEnrollmentRequestCredentialType](../../../pkg/models/shared/mycredentialsservicestartenrollmentrequestcredentialtype.md) | :heavy_check_mark:                                                                                                                                        | Type of credential to enroll. Must be one of the user's allowed_enrollment_types.                                                                         |
