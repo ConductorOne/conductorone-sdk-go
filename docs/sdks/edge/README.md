@@ -13,6 +13,7 @@
 * [GetEgressTrafficEvent](#getegresstrafficevent) - Get Egress Traffic Event
 * [GetEgressTrafficSummary](#getegresstrafficsummary) - Get Egress Traffic Summary
 * [GetEgressTrafficSummaryRollup](#getegresstrafficsummaryrollup) - Get Egress Traffic Summary Rollup
+* [GetInferenceHealth](#getinferencehealth) - Get Inference Health
 * [GetInferenceUsageAttribution](#getinferenceusageattribution) - Get Inference Usage Attribution
 * [GetInferenceUsageAttributionRollup](#getinferenceusageattributionrollup) - Get Inference Usage Attribution Rollup
 * [GetInferenceUsageSummary](#getinferenceusagesummary) - Get Inference Usage Summary
@@ -38,6 +39,7 @@
 * [ListUsableEdges](#listusableedges) - List Usable Edges
 * [PreviewEgressHostDecision](#previewegresshostdecision) - Preview Egress Host Decision
 * [PreviewEgressRulesUpdate](#previewegressrulesupdate) - Preview Egress Rules Update
+* [RefreshInferenceModelDiscovery](#refreshinferencemodeldiscovery) - Refresh Inference Model Discovery
 * [Update](#update) - Update
 
 ## CheckInferenceVaultAccess
@@ -566,6 +568,67 @@ func main() {
 ### Response
 
 **[*operations.C1APIEdgeV1EdgeServiceGetEgressTrafficSummaryRollupResponse](../../pkg/models/operations/c1apiedgev1edgeservicegetegresstrafficsummaryrollupresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetInferenceHealth
+
+Summarizes inference request failures for this Edge in the requested time window:
+ the callers with the most failed requests, the requested models that could not be
+ routed, and per-route request, failure, latency and escalation figures.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="c1.api.edge.v1.EdgeService.GetInferenceHealth" method="get" path="/api/v1/apps/{app_id}/edges/{id}/inference/health" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/conductorone/conductorone-sdk-go/pkg/models/shared"
+	conductoronesdkgo "github.com/conductorone/conductorone-sdk-go"
+	"github.com/conductorone/conductorone-sdk-go/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := conductoronesdkgo.New(
+        conductoronesdkgo.WithSecurity(shared.Security{
+            BearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+            Oauth: "<YOUR_OAUTH_HERE>",
+        }),
+    )
+
+    res, err := s.Edge.GetInferenceHealth(ctx, operations.C1APIEdgeV1EdgeServiceGetInferenceHealthRequest{
+        AppID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.EdgeServiceGetInferenceHealthResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                    | Type                                                                                                                                         | Required                                                                                                                                     | Description                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                                                                        | :heavy_check_mark:                                                                                                                           | The context to use for the request.                                                                                                          |
+| `request`                                                                                                                                    | [operations.C1APIEdgeV1EdgeServiceGetInferenceHealthRequest](../../pkg/models/operations/c1apiedgev1edgeservicegetinferencehealthrequest.md) | :heavy_check_mark:                                                                                                                           | The request object to use for the request.                                                                                                   |
+| `opts`                                                                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                                                                 | :heavy_minus_sign:                                                                                                                           | The options for this request.                                                                                                                |
+
+### Response
+
+**[*operations.C1APIEdgeV1EdgeServiceGetInferenceHealthResponse](../../pkg/models/operations/c1apiedgev1edgeservicegetinferencehealthresponse.md), error**
 
 ### Errors
 
@@ -1855,9 +1918,12 @@ func main() {
 
 ## ListUsableEdges
 
-List connection targets the calling person can currently use, without
- administrative configuration. Supports the person's own human session
- and device DPoP session; service principals are refused.
+List connection targets, including live inference routes, the calling
+ person can currently use, without administrative configuration. Accepts
+ any API token acting for an enabled human user, whatever flow issued it
+ (browser login, device, OAuth client, or personal client credentials);
+ grants are evaluated as that person's own session. Service principals and
+ other non-human users are refused. Listing grants nothing.
 
 ### Example Usage
 
@@ -2025,6 +2091,65 @@ func main() {
 ### Response
 
 **[*operations.C1APIEdgeV1EdgeServicePreviewEgressRulesUpdateResponse](../../pkg/models/operations/c1apiedgev1edgeservicepreviewegressrulesupdateresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## RefreshInferenceModelDiscovery
+
+RefreshInferenceModelDiscovery requests updated model suggestions for an Edge's saved inference configuration.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="c1.api.edge.v1.EdgeService.RefreshInferenceModelDiscovery" method="post" path="/api/v1/apps/{app_id}/edges/{edge_id}/inference/model-discovery/refresh" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/conductorone/conductorone-sdk-go/pkg/models/shared"
+	conductoronesdkgo "github.com/conductorone/conductorone-sdk-go"
+	"github.com/conductorone/conductorone-sdk-go/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := conductoronesdkgo.New(
+        conductoronesdkgo.WithSecurity(shared.Security{
+            BearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+            Oauth: "<YOUR_OAUTH_HERE>",
+        }),
+    )
+
+    res, err := s.Edge.RefreshInferenceModelDiscovery(ctx, operations.C1APIEdgeV1EdgeServiceRefreshInferenceModelDiscoveryRequest{
+        AppID: "<id>",
+        EdgeID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.EdgeServiceRefreshInferenceModelDiscoveryResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                            | Type                                                                                                                                                                 | Required                                                                                                                                                             | Description                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                | :heavy_check_mark:                                                                                                                                                   | The context to use for the request.                                                                                                                                  |
+| `request`                                                                                                                                                            | [operations.C1APIEdgeV1EdgeServiceRefreshInferenceModelDiscoveryRequest](../../pkg/models/operations/c1apiedgev1edgeservicerefreshinferencemodeldiscoveryrequest.md) | :heavy_check_mark:                                                                                                                                                   | The request object to use for the request.                                                                                                                           |
+| `opts`                                                                                                                                                               | [][operations.Option](../../pkg/models/operations/option.md)                                                                                                         | :heavy_minus_sign:                                                                                                                                                   | The options for this request.                                                                                                                                        |
+
+### Response
+
+**[*operations.C1APIEdgeV1EdgeServiceRefreshInferenceModelDiscoveryResponse](../../pkg/models/operations/c1apiedgev1edgeservicerefreshinferencemodeldiscoveryresponse.md), error**
 
 ### Errors
 

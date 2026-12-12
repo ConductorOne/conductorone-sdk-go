@@ -1,0 +1,9 @@
+# C1APICustomRoleV1CustomRoleServiceAnalyzeRequest
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `CustomRoleServiceAnalyzeRequest`                                                                        | [*shared.CustomRoleServiceAnalyzeRequest](../../../pkg/models/shared/customroleserviceanalyzerequest.md) | :heavy_minus_sign:                                                                                       | N/A                                                                                                      |
+| `CustomRoleID`                                                                                           | `string`                                                                                                 | :heavy_check_mark:                                                                                       | N/A                                                                                                      |

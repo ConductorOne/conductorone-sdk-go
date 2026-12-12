@@ -1,0 +1,15 @@
+# ReviewDetail
+
+An access review with the settings needed to complete it.
+
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `ContinueInC1`                                                                       | [*shared.ContinueInC1](../../../pkg/models/shared/continueinc1.md)                   | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `Owner`                                                                              | [*shared.Person](../../../pkg/models/shared/person.md)                               | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `RevokeReasonRequired`                                                               | `*bool`                                                                              | :heavy_minus_sign:                                                                   | True when at least one open item assigned to the caller requires a reason to revoke. |
+| `SignatureRequired`                                                                  | `*bool`                                                                              | :heavy_minus_sign:                                                                   | True when submitting requires the caller's signature.                                |
+| `Submission`                                                                         | [*shared.ReviewSubmission](../../../pkg/models/shared/reviewsubmission.md)           | :heavy_minus_sign:                                                                   | N/A                                                                                  |
+| `Summary`                                                                            | [*shared.ReviewSummary](../../../pkg/models/shared/reviewsummary.md)                 | :heavy_minus_sign:                                                                   | N/A                                                                                  |

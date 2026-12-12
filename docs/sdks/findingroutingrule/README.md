@@ -8,6 +8,7 @@
 * [DeleteFindingRoutingRule](#deletefindingroutingrule) - Delete Finding Routing Rule
 * [GetFindingRoutingRule](#getfindingroutingrule) - Get Finding Routing Rule
 * [ListFindingRoutingRules](#listfindingroutingrules) - List Finding Routing Rules
+* [ReorderFindingRoutingRules](#reorderfindingroutingrules) - Reorder Finding Routing Rules
 * [UpdateFindingRoutingRule](#updatefindingroutingrule) - Update Finding Routing Rule
 
 ## CreateFindingRoutingRule
@@ -228,6 +229,64 @@ func main() {
 ### Response
 
 **[*operations.C1APIFindingV1FindingRoutingRuleServiceListFindingRoutingRulesResponse](../../pkg/models/operations/c1apifindingv1findingroutingruleservicelistfindingroutingrulesresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ReorderFindingRoutingRules
+
+Reorder all finding routing rules in one call. Send the ID of every routing
+ rule in the tenant, in the order the rules should run. The server assigns
+ priorities 1 to N in that order, in a single transaction. The list must
+ contain each rule exactly once: a missing, extra, or repeated ID is rejected.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="c1.api.finding.v1.FindingRoutingRuleService.ReorderFindingRoutingRules" method="post" path="/api/v1/findings/routing-rules/reorder" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/conductorone/conductorone-sdk-go/pkg/models/shared"
+	conductoronesdkgo "github.com/conductorone/conductorone-sdk-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := conductoronesdkgo.New(
+        conductoronesdkgo.WithSecurity(shared.Security{
+            BearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+            Oauth: "<YOUR_OAUTH_HERE>",
+        }),
+    )
+
+    res, err := s.FindingRoutingRule.ReorderFindingRoutingRules(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ReorderFindingRoutingRulesResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [shared.ReorderFindingRoutingRulesRequest](../../pkg/models/shared/reorderfindingroutingrulesrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                                             | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.C1APIFindingV1FindingRoutingRuleServiceReorderFindingRoutingRulesResponse](../../pkg/models/operations/c1apifindingv1findingroutingruleservicereorderfindingroutingrulesresponse.md), error**
 
 ### Errors
 

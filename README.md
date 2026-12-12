@@ -364,13 +364,14 @@ func main() {
 * [ListAppUserCredentials](docs/sdks/appuser/README.md#listappusercredentials) - List App User Credentials
 * [ListAppUsersForUser](docs/sdks/appuser/README.md#listappusersforuser) - List App Users For User
 * [ListOwnedServiceAccounts](docs/sdks/appuser/README.md#listownedserviceaccounts) - List Owned Service Accounts
-* [Merge](docs/sdks/appuser/README.md#merge) - Merge
+* [~~Merge~~](docs/sdks/appuser/README.md#merge) - Merge :warning: **Deprecated**
 * [Search](docs/sdks/appuser/README.md#search) - Search
 * [Update](docs/sdks/appuser/README.md#update) - Update
 
 ### [AppUserMergeRules](docs/sdks/appusermergerules/README.md)
 
 * [Get](docs/sdks/appusermergerules/README.md#get) - Get
+* [ListSources](docs/sdks/appusermergerules/README.md#listsources) - List Sources
 * [ResetToDefaults](docs/sdks/appusermergerules/README.md#resettodefaults) - Reset To Defaults
 * [Update](docs/sdks/appusermergerules/README.md#update) - Update
 
@@ -449,6 +450,7 @@ func main() {
 
 ### [AutomationExecutionActions](docs/sdks/automationexecutionactions/README.md)
 
+* [RetryAutomationExecutions](docs/sdks/automationexecutionactions/README.md#retryautomationexecutions) - Retry Automation Executions
 * [TerminateAutomation](docs/sdks/automationexecutionactions/README.md#terminateautomation) - Terminate Automation
 
 ### [AutomationExecutionSearch](docs/sdks/automationexecutionsearch/README.md)
@@ -482,6 +484,10 @@ func main() {
 * [GetClassifierTemplate](docs/sdks/classifiertemplate/README.md#getclassifiertemplate) - Get Classifier Template
 * [InstantiateClassifierTemplate](docs/sdks/classifiertemplate/README.md#instantiateclassifiertemplate) - Instantiate Classifier Template
 * [ListClassifierTemplates](docs/sdks/classifiertemplate/README.md#listclassifiertemplates) - List Classifier Templates
+
+### [ClaudeMCPHook](docs/sdks/claudemcphook/README.md)
+
+* [Handle](docs/sdks/claudemcphook/README.md#handle) - Handle
 
 ### [Connector](docs/sdks/connector/README.md)
 
@@ -551,6 +557,33 @@ func main() {
 * [Search](docs/sdks/credentialinventorypolicy/README.md#search) - Search
 * [Update](docs/sdks/credentialinventorypolicy/README.md#update) - Update
 
+### [CustomRole](docs/sdks/customrole/README.md)
+
+* [Analyze](docs/sdks/customrole/README.md#analyze) - Analyze
+* [Create](docs/sdks/customrole/README.md#create) - Create
+* [Delete](docs/sdks/customrole/README.md#delete) - Delete
+* [Get](docs/sdks/customrole/README.md#get) - Get
+* [GetImpactPreview](docs/sdks/customrole/README.md#getimpactpreview) - Get Impact Preview
+* [List](docs/sdks/customrole/README.md#list) - List
+* [ListApprovals](docs/sdks/customrole/README.md#listapprovals) - List Approvals
+* [ListVersions](docs/sdks/customrole/README.md#listversions) - List Versions
+* [PreviewImpact](docs/sdks/customrole/README.md#previewimpact) - Preview Impact
+* [Retire](docs/sdks/customrole/README.md#retire) - Retire
+* [Simulate](docs/sdks/customrole/README.md#simulate) - Simulate
+* [Update](docs/sdks/customrole/README.md#update) - Update
+* [Validate](docs/sdks/customrole/README.md#validate) - Validate
+
+### [CustomRolePublish](docs/sdks/customrolepublish/README.md)
+
+* [Publish](docs/sdks/customrolepublish/README.md#publish) - Publish
+
+### [CustomRoleRegistry](docs/sdks/customroleregistry/README.md)
+
+* [GetJSONSchema](docs/sdks/customroleregistry/README.md#getjsonschema) - Get Json Schema
+* [ListActions](docs/sdks/customroleregistry/README.md#listactions) - List Actions
+* [ListConditions](docs/sdks/customroleregistry/README.md#listconditions) - List Conditions
+* [ListResourceTypes](docs/sdks/customroleregistry/README.md#listresourcetypes) - List Resource Types
+
 ### [Decoy](docs/sdks/decoy/README.md)
 
 * [Create](docs/sdks/decoy/README.md#create) - Create
@@ -588,6 +621,7 @@ func main() {
 * [GetEgressTrafficEvent](docs/sdks/edge/README.md#getegresstrafficevent) - Get Egress Traffic Event
 * [GetEgressTrafficSummary](docs/sdks/edge/README.md#getegresstrafficsummary) - Get Egress Traffic Summary
 * [GetEgressTrafficSummaryRollup](docs/sdks/edge/README.md#getegresstrafficsummaryrollup) - Get Egress Traffic Summary Rollup
+* [GetInferenceHealth](docs/sdks/edge/README.md#getinferencehealth) - Get Inference Health
 * [GetInferenceUsageAttribution](docs/sdks/edge/README.md#getinferenceusageattribution) - Get Inference Usage Attribution
 * [GetInferenceUsageAttributionRollup](docs/sdks/edge/README.md#getinferenceusageattributionrollup) - Get Inference Usage Attribution Rollup
 * [GetInferenceUsageSummary](docs/sdks/edge/README.md#getinferenceusagesummary) - Get Inference Usage Summary
@@ -613,6 +647,7 @@ func main() {
 * [ListUsableEdges](docs/sdks/edge/README.md#listusableedges) - List Usable Edges
 * [PreviewEgressHostDecision](docs/sdks/edge/README.md#previewegresshostdecision) - Preview Egress Host Decision
 * [PreviewEgressRulesUpdate](docs/sdks/edge/README.md#previewegressrulesupdate) - Preview Egress Rules Update
+* [RefreshInferenceModelDiscovery](docs/sdks/edge/README.md#refreshinferencemodeldiscovery) - Refresh Inference Model Discovery
 * [Update](docs/sdks/edge/README.md#update) - Update
 
 ### [EdgeIntegration](docs/sdks/edgeintegration/README.md)
@@ -627,6 +662,36 @@ func main() {
 ### [EmailCapabilities](docs/sdks/emailcapabilities/README.md)
 
 * [Get](docs/sdks/emailcapabilities/README.md#get) - Get
+
+### [Experience](docs/sdks/experience/README.md)
+
+* [AddRequestComment](docs/sdks/experience/README.md#addrequestcomment) - Add Request Comment
+* [CreateAccessRequest](docs/sdks/experience/README.md#createaccessrequest) - Create Access Request
+* [DecideApproval](docs/sdks/experience/README.md#decideapproval) - Decide Approval
+* [DiscardReviewDecisions](docs/sdks/experience/README.md#discardreviewdecisions) - Discard Review Decisions
+* [GetApproval](docs/sdks/experience/README.md#getapproval) - Get Approval
+* [GetCatalogItem](docs/sdks/experience/README.md#getcatalogitem) - Get Catalog Item
+* [GetContext](docs/sdks/experience/README.md#getcontext) - Get Context
+* [GetHome](docs/sdks/experience/README.md#gethome) - Get Home
+* [GetObjectImage](docs/sdks/experience/README.md#getobjectimage) - Get Object Image
+* [GetRequest](docs/sdks/experience/README.md#getrequest) - Get Request
+* [GetReview](docs/sdks/experience/README.md#getreview) - Get Review
+* [ListCatalogItemContents](docs/sdks/experience/README.md#listcatalogitemcontents) - List Catalog Item Contents
+* [ListRequestActivity](docs/sdks/experience/README.md#listrequestactivity) - List Request Activity
+* [ListReviewItems](docs/sdks/experience/README.md#listreviewitems) - List Review Items
+* [ReassignApproval](docs/sdks/experience/README.md#reassignapproval) - Reassign Approval
+* [RevokeGrant](docs/sdks/experience/README.md#revokegrant) - Revoke Grant
+* [SaveReviewDecisions](docs/sdks/experience/README.md#savereviewdecisions) - Save Review Decisions
+* [SearchApprovals](docs/sdks/experience/README.md#searchapprovals) - Search Approvals
+* [SearchCatalog](docs/sdks/experience/README.md#searchcatalog) - Search Catalog
+* [SearchGrants](docs/sdks/experience/README.md#searchgrants) - Search Grants
+* [SearchReassignCandidates](docs/sdks/experience/README.md#searchreassigncandidates) - Search Reassign Candidates
+* [SearchRequestTargets](docs/sdks/experience/README.md#searchrequesttargets) - Search Request Targets
+* [SearchRequests](docs/sdks/experience/README.md#searchrequests) - Search Requests
+* [SearchReviews](docs/sdks/experience/README.md#searchreviews) - Search Reviews
+* [SubmitRequestInformation](docs/sdks/experience/README.md#submitrequestinformation) - Submit Request Information
+* [SubmitReview](docs/sdks/experience/README.md#submitreview) - Submit Review
+* [WithdrawRequest](docs/sdks/experience/README.md#withdrawrequest) - Withdraw Request
 
 ### [Export](docs/sdks/export/README.md)
 
@@ -676,6 +741,7 @@ func main() {
 * [DeleteFindingRoutingRule](docs/sdks/findingroutingrule/README.md#deletefindingroutingrule) - Delete Finding Routing Rule
 * [GetFindingRoutingRule](docs/sdks/findingroutingrule/README.md#getfindingroutingrule) - Get Finding Routing Rule
 * [ListFindingRoutingRules](docs/sdks/findingroutingrule/README.md#listfindingroutingrules) - List Finding Routing Rules
+* [ReorderFindingRoutingRules](docs/sdks/findingroutingrule/README.md#reorderfindingroutingrules) - Reorder Finding Routing Rules
 * [UpdateFindingRoutingRule](docs/sdks/findingroutingrule/README.md#updatefindingroutingrule) - Update Finding Routing Rule
 
 ### [FindingSearch](docs/sdks/findingsearch/README.md)
@@ -695,6 +761,7 @@ func main() {
 * [DeleteFindingTransformationRule](docs/sdks/findingtransformationrule/README.md#deletefindingtransformationrule) - Delete Finding Transformation Rule
 * [GetFindingTransformationRule](docs/sdks/findingtransformationrule/README.md#getfindingtransformationrule) - Get Finding Transformation Rule
 * [ListFindingTransformationRules](docs/sdks/findingtransformationrule/README.md#listfindingtransformationrules) - List Finding Transformation Rules
+* [ReorderFindingTransformationRules](docs/sdks/findingtransformationrule/README.md#reorderfindingtransformationrules) - Reorder Finding Transformation Rules
 * [UpdateFindingTransformationRule](docs/sdks/findingtransformationrule/README.md#updatefindingtransformationrule) - Update Finding Transformation Rule
 
 ### [Functions](docs/sdks/functions/README.md)
@@ -806,6 +873,19 @@ func main() {
 * [List](docs/sdks/localdirectoryconfig/README.md#list) - List
 * [Update](docs/sdks/localdirectoryconfig/README.md#update) - Update
 
+### [LocalDirectoryMember](docs/sdks/localdirectorymember/README.md)
+
+* [Disable](docs/sdks/localdirectorymember/README.md#disable) - Disable
+* [Enable](docs/sdks/localdirectorymember/README.md#enable) - Enable
+* [Get](docs/sdks/localdirectorymember/README.md#get) - Get
+* [ResetSignIn](docs/sdks/localdirectorymember/README.md#resetsignin) - Reset Sign In
+* [Search](docs/sdks/localdirectorymember/README.md#search) - Search
+
+### [LocalMCPGovernance](docs/sdks/localmcpgovernance/README.md)
+
+* [CheckToolCall](docs/sdks/localmcpgovernance/README.md#checktoolcall) - Check Tool Call
+* [ReportToolCallResult](docs/sdks/localmcpgovernance/README.md#reporttoolcallresult) - Report Tool Call Result
+
 ### [LocalUserInvitation](docs/sdks/localuserinvitation/README.md)
 
 * [Create](docs/sdks/localuserinvitation/README.md#create) - Create
@@ -882,6 +962,14 @@ func main() {
 * [Get](docs/sdks/modelapikey/README.md#get) - Get
 * [List](docs/sdks/modelapikey/README.md#list) - List
 * [Revoke](docs/sdks/modelapikey/README.md#revoke) - Revoke
+
+### [MyCredentials](docs/sdks/mycredentials/README.md)
+
+* [Delete](docs/sdks/mycredentials/README.md#delete) - Delete
+* [FinishEnrollment](docs/sdks/mycredentials/README.md#finishenrollment) - Finish Enrollment
+* [List](docs/sdks/mycredentials/README.md#list) - List
+* [StartEnrollment](docs/sdks/mycredentials/README.md#startenrollment) - Start Enrollment
+* [Update](docs/sdks/mycredentials/README.md#update) - Update
 
 ### [MyFundLimits](docs/sdks/myfundlimits/README.md)
 
@@ -1335,6 +1423,10 @@ func main() {
 * [ListAttributeTypes](docs/sdks/userattributemanagement/README.md#listattributetypes) - List Attribute Types
 * [Update](docs/sdks/userattributemanagement/README.md#update) - Update
 
+### [UserCredentials](docs/sdks/usercredentials/README.md)
+
+* [List](docs/sdks/usercredentials/README.md#list) - List
+
 ### [UserDeveloperPreferences](docs/sdks/userdeveloperpreferences/README.md)
 
 * [Get](docs/sdks/userdeveloperpreferences/README.md#get) - Get
@@ -1344,16 +1436,6 @@ func main() {
 
 * [Get](docs/sdks/usernotificationsettings/README.md#get) - Get
 * [Update](docs/sdks/usernotificationsettings/README.md#update) - Update
-
-### [UserOwnersV2](docs/sdks/userownersv2/README.md)
-
-* [CreateEntitlementOwner](docs/sdks/userownersv2/README.md#createentitlementowner) - Create Entitlement Owner
-* [CreateUserOwner](docs/sdks/userownersv2/README.md#createuserowner) - Create User Owner
-* [DeleteEntitlementOwner](docs/sdks/userownersv2/README.md#deleteentitlementowner) - Delete Entitlement Owner
-* [DeleteUserOwner](docs/sdks/userownersv2/README.md#deleteuserowner) - Delete User Owner
-* [SearchEntitlementOwners](docs/sdks/userownersv2/README.md#searchentitlementowners) - Search Entitlement Owners
-* [SearchUserOwners](docs/sdks/userownersv2/README.md#searchuserowners) - Search User Owners
-* [Set](docs/sdks/userownersv2/README.md#set) - Set
 
 ### [UserSearch](docs/sdks/usersearch/README.md)
 
@@ -1372,6 +1454,8 @@ func main() {
 * [Delete](docs/sdks/virtualmcpserver/README.md#delete) - Delete
 * [Get](docs/sdks/virtualmcpserver/README.md#get) - Get
 * [List](docs/sdks/virtualmcpserver/README.md#list) - List
+* [Search](docs/sdks/virtualmcpserver/README.md#search) - Search
+* [Summary](docs/sdks/virtualmcpserver/README.md#summary) - Summary
 * [Update](docs/sdks/virtualmcpserver/README.md#update) - Update
 
 ### [VirtualMCPServerMySearch](docs/sdks/virtualmcpservermysearch/README.md)
