@@ -2,27 +2,27 @@
 
 package shared
 
-// CredentialType - The credentialType field.
-type CredentialType string
+// PerCredentialDurationCredentialType - The credentialType field.
+type PerCredentialDurationCredentialType string
 
 const (
-	CredentialTypeCredentialTypeUnspecified        CredentialType = "CREDENTIAL_TYPE_UNSPECIFIED"
-	CredentialTypeCredentialTypePasskey            CredentialType = "CREDENTIAL_TYPE_PASSKEY"
-	CredentialTypeCredentialTypePassword           CredentialType = "CREDENTIAL_TYPE_PASSWORD"
-	CredentialTypeCredentialTypeTotp               CredentialType = "CREDENTIAL_TYPE_TOTP"
-	CredentialTypeCredentialTypeEmailOtp           CredentialType = "CREDENTIAL_TYPE_EMAIL_OTP"
-	CredentialTypeCredentialTypeRecoveryCode       CredentialType = "CREDENTIAL_TYPE_RECOVERY_CODE"
-	CredentialTypeCredentialTypeDelegatedGoogle    CredentialType = "CREDENTIAL_TYPE_DELEGATED_GOOGLE"
-	CredentialTypeCredentialTypeDelegatedMicrosoft CredentialType = "CREDENTIAL_TYPE_DELEGATED_MICROSOFT"
-	CredentialTypeCredentialTypeUpstreamIdp        CredentialType = "CREDENTIAL_TYPE_UPSTREAM_IDP"
+	PerCredentialDurationCredentialTypeCredentialTypeUnspecified        PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_UNSPECIFIED"
+	PerCredentialDurationCredentialTypeCredentialTypePasskey            PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_PASSKEY"
+	PerCredentialDurationCredentialTypeCredentialTypePassword           PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_PASSWORD"
+	PerCredentialDurationCredentialTypeCredentialTypeTotp               PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_TOTP"
+	PerCredentialDurationCredentialTypeCredentialTypeEmailOtp           PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_EMAIL_OTP"
+	PerCredentialDurationCredentialTypeCredentialTypeRecoveryCode       PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_RECOVERY_CODE"
+	PerCredentialDurationCredentialTypeCredentialTypeDelegatedGoogle    PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_DELEGATED_GOOGLE"
+	PerCredentialDurationCredentialTypeCredentialTypeDelegatedMicrosoft PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_DELEGATED_MICROSOFT"
+	PerCredentialDurationCredentialTypeCredentialTypeUpstreamIdp        PerCredentialDurationCredentialType = "CREDENTIAL_TYPE_UPSTREAM_IDP"
 )
 
-func (e CredentialType) ToPointer() *CredentialType {
+func (e PerCredentialDurationCredentialType) ToPointer() *PerCredentialDurationCredentialType {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *CredentialType) IsExact() bool {
+func (e *PerCredentialDurationCredentialType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "CREDENTIAL_TYPE_UNSPECIFIED", "CREDENTIAL_TYPE_PASSKEY", "CREDENTIAL_TYPE_PASSWORD", "CREDENTIAL_TYPE_TOTP", "CREDENTIAL_TYPE_EMAIL_OTP", "CREDENTIAL_TYPE_RECOVERY_CODE", "CREDENTIAL_TYPE_DELEGATED_GOOGLE", "CREDENTIAL_TYPE_DELEGATED_MICROSOFT", "CREDENTIAL_TYPE_UPSTREAM_IDP":
@@ -40,7 +40,7 @@ type PerCredentialDuration struct {
 	// Access-token lifetime for this credential type, in seconds.
 	AccessTokenTTLSeconds *int `json:"accessTokenTtlSeconds,omitempty"`
 	// The credentialType field.
-	CredentialType *CredentialType `json:"credentialType,omitempty"`
+	CredentialType *PerCredentialDurationCredentialType `json:"credentialType,omitempty"`
 	// Maximum total session duration for this credential type, in seconds.
 	MaxSessionDurationSeconds *int `json:"maxSessionDurationSeconds,omitempty"`
 }
@@ -52,7 +52,7 @@ func (p *PerCredentialDuration) GetAccessTokenTTLSeconds() *int {
 	return p.AccessTokenTTLSeconds
 }
 
-func (p *PerCredentialDuration) GetCredentialType() *CredentialType {
+func (p *PerCredentialDuration) GetCredentialType() *PerCredentialDurationCredentialType {
 	if p == nil {
 		return nil
 	}

@@ -77,6 +77,8 @@ type EdgeInferenceCatalogVariant struct {
 	ModelHint *string `json:"modelHint,omitempty"`
 	// The modelIdGrammar field.
 	ModelIDGrammar *string `json:"modelIdGrammar,omitempty"`
+	// Known output token limits by upstream model ID. Missing entries have no known limit.
+	ModelMaxOutputTokens map[string]int64 `json:"modelMaxOutputTokens,omitempty"`
 	// Client format the variant serves.
 	NativeFormat *NativeFormat `json:"nativeFormat,omitempty"`
 	// Provider profile written to the target.
@@ -161,6 +163,13 @@ func (e *EdgeInferenceCatalogVariant) GetModelIDGrammar() *string {
 		return nil
 	}
 	return e.ModelIDGrammar
+}
+
+func (e *EdgeInferenceCatalogVariant) GetModelMaxOutputTokens() map[string]int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ModelMaxOutputTokens
 }
 
 func (e *EdgeInferenceCatalogVariant) GetNativeFormat() *NativeFormat {

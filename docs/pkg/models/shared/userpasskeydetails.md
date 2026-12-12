@@ -1,0 +1,12 @@
+# UserPasskeyDetails
+
+UserPasskeyDetails holds non-secret administrative metadata for a passkey credential.
+
+
+## Fields
+
+| Field                                                                                                       | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `BackupEligible`                                                                                            | `*bool`                                                                                                     | :heavy_minus_sign:                                                                                          | Whether the passkey is eligible to be backed up and synced by the authenticator. Read-only.                 |
+| `BackupState`                                                                                               | `*bool`                                                                                                     | :heavy_minus_sign:                                                                                          | Whether the passkey is currently backed up by the authenticator. Read-only.                                 |
+| `Transports`                                                                                                | []`string`                                                                                                  | :heavy_minus_sign:                                                                                          | Authenticator transports reported at registration (for example internal, hybrid, usb, nfc, ble). Read-only. |

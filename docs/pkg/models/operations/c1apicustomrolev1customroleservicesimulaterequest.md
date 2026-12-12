@@ -1,0 +1,9 @@
+# C1APICustomRoleV1CustomRoleServiceSimulateRequest
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `CustomRoleServiceSimulateRequest`                                                                         | [*shared.CustomRoleServiceSimulateRequest](../../../pkg/models/shared/customroleservicesimulaterequest.md) | :heavy_minus_sign:                                                                                         | N/A                                                                                                        |
+| `CustomRoleID`                                                                                             | `string`                                                                                                   | :heavy_check_mark:                                                                                         | N/A                                                                                                        |

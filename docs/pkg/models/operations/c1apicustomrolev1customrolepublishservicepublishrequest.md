@@ -1,0 +1,9 @@
+# C1APICustomRoleV1CustomRolePublishServicePublishRequest
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `CustomRoleServicePublishRequest`                                                                        | [*shared.CustomRoleServicePublishRequest](../../../pkg/models/shared/customroleservicepublishrequest.md) | :heavy_minus_sign:                                                                                       | N/A                                                                                                      |
+| `CustomRoleID`                                                                                           | `string`                                                                                                 | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
