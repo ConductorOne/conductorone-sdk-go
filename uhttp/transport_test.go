@@ -1,6 +1,8 @@
 package uhttp
 
 import (
+	"crypto/tls"
+	"crypto/x509"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -23,7 +25,9 @@ func TestTransportNegotiatesTLSProtocols(t *testing.T) {
 			server.StartTLS()
 			defer server.Close()
 
-			tlsConfig := server.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
+			roots := x509.NewCertPool()
+			roots.AddCert(server.Certificate())
+			tlsConfig := &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12}
 			transport, err := NewTransport(t.Context(), WithTLSClientConfig(tlsConfig))
 			if err != nil {
 				t.Fatal(err)
