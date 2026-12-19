@@ -1,0 +1,9 @@
+# C1APICustomRoleV1CustomRoleServiceValidateRequest
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `CustomRoleServiceValidateRequest`                                                                         | [*shared.CustomRoleServiceValidateRequest](../../../pkg/models/shared/customroleservicevalidaterequest.md) | :heavy_minus_sign:                                                                                         | N/A                                                                                                        |
+| `CustomRoleID`                                                                                             | `string`                                                                                                   | :heavy_check_mark:                                                                                         | N/A                                                                                                        |

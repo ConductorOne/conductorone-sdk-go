@@ -1,0 +1,13 @@
+# MyCredentialsServiceListResponse
+
+MyCredentialsServiceListResponse returns the authenticated user's credentials and self-management capabilities.
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `AllowedEnrollmentTypes`                                                                       | [][shared.AllowedEnrollmentTypes](../../../pkg/models/shared/allowedenrollmenttypes.md)        | :heavy_minus_sign:                                                                             | Credential types the authenticated user is permitted to enroll under their effective policies. |
+| `CanManage`                                                                                    | `*bool`                                                                                        | :heavy_minus_sign:                                                                             | Whether the authenticated user can manage native sign-in credentials in ConductorOne.          |
+| `Credentials`                                                                                  | [][shared.MyCredential](../../../pkg/models/shared/mycredential.md)                            | :heavy_minus_sign:                                                                             | Active native sign-in credentials enrolled for the authenticated user.                         |
+| `MutationAuthenticationExpiresAt`                                                              | [*time.Time](https://pkg.go.dev/time#Time)                                                     | :heavy_minus_sign:                                                                             | N/A                                                                                            |

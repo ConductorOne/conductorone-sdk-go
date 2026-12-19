@@ -33,3 +33,4 @@ custom := shared.AccessReviewState("custom_value")
 | `AccessReviewStateAccessReviewStateResettingPolicies`             | ACCESS_REVIEW_STATE_RESETTING_POLICIES                            |
 | `AccessReviewStateAccessReviewStateCopyingSetupEntitlements`      | ACCESS_REVIEW_STATE_COPYING_SETUP_ENTITLEMENTS                    |
 | `AccessReviewStateAccessReviewStateCopyingResourceTypeSelections` | ACCESS_REVIEW_STATE_COPYING_RESOURCE_TYPE_SELECTIONS              |
+| `AccessReviewStateAccessReviewStateClosing`                       | ACCESS_REVIEW_STATE_CLOSING                                       |

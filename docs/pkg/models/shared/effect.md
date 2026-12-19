@@ -1,6 +1,6 @@
 # Effect
 
-The effect field.
+What the action does to the resource.
 
 ## Example Usage
 
@@ -9,7 +9,7 @@ import (
 	"github.com/conductorone/conductorone-sdk-go/pkg/models/shared"
 )
 
-value := shared.EffectEdgeEgressEffectUnspecified
+value := shared.EffectActionEffectUnspecified
 
 // Open enum: custom values can be created with a direct type cast
 custom := shared.Effect("custom_value")
@@ -18,9 +18,9 @@ custom := shared.Effect("custom_value")
 
 ## Values
 
-| Name                                | Value                               |
-| ----------------------------------- | ----------------------------------- |
-| `EffectEdgeEgressEffectUnspecified` | EDGE_EGRESS_EFFECT_UNSPECIFIED      |
-| `EffectEdgeEgressEffectAllow`       | EDGE_EGRESS_EFFECT_ALLOW            |
-| `EffectEdgeEgressEffectDeny`        | EDGE_EGRESS_EFFECT_DENY             |
-| `EffectEdgeEgressEffectAuthzen`     | EDGE_EGRESS_EFFECT_AUTHZEN          |
+| Name                            | Value                           |
+| ------------------------------- | ------------------------------- |
+| `EffectActionEffectUnspecified` | ACTION_EFFECT_UNSPECIFIED       |
+| `EffectActionEffectRead`        | ACTION_EFFECT_READ              |
+| `EffectActionEffectWrite`       | ACTION_EFFECT_WRITE             |
+| `EffectActionEffectDestructive` | ACTION_EFFECT_DESTRUCTIVE       |

@@ -1,0 +1,16 @@
+# EdgeServiceGetMyInferenceUsageResponse
+
+EdgeServiceGetMyInferenceUsageResponse contains the calling user's inference
+ usage totals and per-bucket breakdown rows.
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `Bucket`                                                                                   | [*shared.Bucket](../../../pkg/models/shared/bucket.md)                                     | :heavy_minus_sign:                                                                         | The bucket field.                                                                          |
+| `PricingAsOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | ISO 8601 date of the latest tariff rate in the pricing catalog.                            |
+| `Rows`                                                                                     | [][shared.TBMyInferenceUsageRow](../../../pkg/models/shared/tbmyinferenceusagerow.md)      | :heavy_minus_sign:                                                                         | The rows field.                                                                            |
+| `Totals`                                                                                   | [*shared.TBMyInferenceUsageTotals](../../../pkg/models/shared/tbmyinferenceusagetotals.md) | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `WindowSince`                                                                              | [*time.Time](https://pkg.go.dev/time#Time)                                                 | :heavy_minus_sign:                                                                         | N/A                                                                                        |
+| `WindowUntil`                                                                              | [*time.Time](https://pkg.go.dev/time#Time)                                                 | :heavy_minus_sign:                                                                         | N/A                                                                                        |
