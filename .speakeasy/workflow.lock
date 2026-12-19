@@ -2,8 +2,8 @@ speakeasyVersion: 1.790.2
 sources:
     my-source:
         sourceNamespace: my-source
-        sourceRevisionDigest: sha256:4eefca71b84bd439932ba43ec931f07976c81a5219ab14b3a01a55749e4e0560
-        sourceBlobDigest: sha256:a6146285f35db54d80bae166fa1826fb7709f2031658ebdefed710e5c51a68db
+        sourceRevisionDigest: sha256:77899ac92aa8f7694dcd72b9755c351b0e658fc32f8eaf771a3f6f98b852ac5b
+        sourceBlobDigest: sha256:944a8af07b9374335be07447d6bb50427999f5a2475bddeb2fef11ed6c5eac9d
         tags:
             - latest
             - 0.1.0-alpha
@@ -11,10 +11,10 @@ targets:
     conductorone-go:
         source: my-source
         sourceNamespace: my-source
-        sourceRevisionDigest: sha256:4eefca71b84bd439932ba43ec931f07976c81a5219ab14b3a01a55749e4e0560
-        sourceBlobDigest: sha256:a6146285f35db54d80bae166fa1826fb7709f2031658ebdefed710e5c51a68db
+        sourceRevisionDigest: sha256:77899ac92aa8f7694dcd72b9755c351b0e658fc32f8eaf771a3f6f98b852ac5b
+        sourceBlobDigest: sha256:944a8af07b9374335be07447d6bb50427999f5a2475bddeb2fef11ed6c5eac9d
         codeSamplesNamespace: my-source-go-code-samples
-        codeSamplesRevisionDigest: sha256:403d51c9f18ad3dc7d6af13e377de25d894fba99d411a26eb6f18be9531360f3
+        codeSamplesRevisionDigest: sha256:1443305b96d0c8b4e75350eca4865b832baad12a6dca38f777930f4262b38c55
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

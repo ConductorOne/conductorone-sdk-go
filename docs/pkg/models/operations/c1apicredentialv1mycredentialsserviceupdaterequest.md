@@ -1,0 +1,9 @@
+# C1APICredentialV1MyCredentialsServiceUpdateRequest
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `MyCredentialsServiceUpdateRequest`                                                                          | [*shared.MyCredentialsServiceUpdateRequest](../../../pkg/models/shared/mycredentialsserviceupdaterequest.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `CredentialID`                                                                                               | `string`                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |
