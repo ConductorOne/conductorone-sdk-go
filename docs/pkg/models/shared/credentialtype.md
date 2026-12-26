@@ -1,6 +1,6 @@
 # CredentialType
 
-The credentialType field.
+Type of sign-in credential (for example passkey, authenticator app, or password). Read-only.
 
 ## Example Usage
 

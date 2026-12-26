@@ -30,3 +30,4 @@ custom := operations.Dimension("custom_value")
 | `DimensionTbUsageAttributionDimensionModel`       | TB_USAGE_ATTRIBUTION_DIMENSION_MODEL              |
 | `DimensionTbUsageAttributionDimensionRoute`       | TB_USAGE_ATTRIBUTION_DIMENSION_ROUTE              |
 | `DimensionTbUsageAttributionDimensionCallRole`    | TB_USAGE_ATTRIBUTION_DIMENSION_CALL_ROLE          |
+| `DimensionTbUsageAttributionDimensionEdge`        | TB_USAGE_ATTRIBUTION_DIMENSION_EDGE               |

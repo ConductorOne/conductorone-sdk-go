@@ -1,0 +1,12 @@
+# EdgeInferenceCustomEndpoint
+
+HTTPS settings for a custom OpenAI-compatible endpoint.
+
+
+## Fields
+
+| Field                                                                                                         | Type                                                                                                          | Required                                                                                                      | Description                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Auth`                                                                                                        | [*shared.Auth](../../../pkg/models/shared/auth.md)                                                            | :heavy_minus_sign:                                                                                            | Authentication used for requests to this endpoint.                                                            |
+| `BaseURL`                                                                                                     | `*string`                                                                                                     | :heavy_minus_sign:                                                                                            | HTTPS base URL with a lowercase DNS host and no trailing slash.                                               |
+| `Headers`                                                                                                     | [][shared.EdgeInferenceCustomEndpointHeader](../../../pkg/models/shared/edgeinferencecustomendpointheader.md) | :heavy_minus_sign:                                                                                            | Up to 16 additional headers for chat and model listing.                                                       |

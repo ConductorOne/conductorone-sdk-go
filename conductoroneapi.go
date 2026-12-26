@@ -59,6 +59,8 @@ type ConductoroneAPI struct {
 	AccessReviewTemplate                 *AccessReviewTemplate
 	AccessReviewTemplateSetupEntitlement *AccessReviewTemplateSetupEntitlement
 	AccessConflict                       *AccessConflict
+	LocalMCPGovernance                   *LocalMCPGovernance
+	ClaudeMCPHook                        *ClaudeMCPHook
 	AppSecretAdmin                       *AppSecretAdmin
 	AppUser                              *AppUser
 	AppEntitlementMonitorBinding         *AppEntitlementMonitorBinding
@@ -131,6 +133,9 @@ type ConductoroneAPI struct {
 	FundRule                             *FundRule
 	SubjectAppLimit                      *SubjectAppLimit
 	Hooks                                *Hooks
+	CustomRoleRegistry                   *CustomRoleRegistry
+	CustomRole                           *CustomRole
+	CustomRolePublish                    *CustomRolePublish
 	ExternalOAuthClient                  *ExternalOAuthClient
 	ModelAPIKey                          *ModelAPIKey
 	OAuthAuthorizationMy                 *OAuthAuthorizationMy
@@ -143,6 +148,8 @@ type ConductoroneAPI struct {
 	ProviderCredential                   *ProviderCredential
 	LocalDirectoryConfig                 *LocalDirectoryConfig
 	LocalUserInvitation                  *LocalUserInvitation
+	LocalDirectoryMember                 *LocalDirectoryMember
+	MyCredentials                        *MyCredentials
 	Policies                             *Policies
 	AccountProvisionPolicyTest           *AccountProvisionPolicyTest
 	PolicyValidate                       *PolicyValidate
@@ -180,10 +187,12 @@ type ConductoroneAPI struct {
 	TaskSearch                           *TaskSearch
 	ToolGatesSearch                      *ToolGatesSearch
 	UserSearch                           *UserSearch
+	VirtualMCPServer                     *VirtualMCPServer
 	WebhooksSearch                       *WebhooksSearch
 	WorkloadFederation                   *WorkloadFederation
 	XAAClientAudienceMapping             *XAAClientAudienceMapping
 	Principal                            *Principal
+	Experience                           *Experience
 	AIGovernanceSettings                 *AIGovernanceSettings
 	AgentClassifier                      *AgentClassifier
 	AWSExternalIDSettings                *AWSExternalIDSettings
@@ -214,8 +223,8 @@ type ConductoroneAPI struct {
 	ToolGates                            *ToolGates
 	UserAttributeManagement              *UserAttributeManagement
 	User                                 *User
+	UserCredentials                      *UserCredentials
 	Vault                                *Vault
-	VirtualMCPServer                     *VirtualMCPServer
 	VirtualMCPToolBinding                *VirtualMCPToolBinding
 	VirtualMCPToolsetBinding             *VirtualMCPToolsetBinding
 	Webhooks                             *Webhooks
@@ -224,7 +233,6 @@ type ConductoroneAPI struct {
 	AppOwnersV2                          *AppOwnersV2
 	AppResourceOwnersV2                  *AppResourceOwnersV2
 	AppUserOwnersV2                      *AppUserOwnersV2
-	UserOwnersV2                         *UserOwnersV2
 
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
@@ -313,9 +321,9 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk := &ConductoroneAPI{
-		SDKVersion: "1.30.0",
+		SDKVersion: "1.31.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:  "speakeasy-sdk/go 1.30.0 2.918.3 0.1.0-alpha github.com/conductorone/conductorone-sdk-go",
+			UserAgent:  "speakeasy-sdk/go 1.31.0 2.918.3 0.1.0-alpha github.com/conductorone/conductorone-sdk-go",
 			ServerList: ServerList,
 			ServerVariables: []map[string]string{
 				{
@@ -349,6 +357,8 @@ func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk.AccessReviewTemplate = newAccessReviewTemplate(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AccessReviewTemplateSetupEntitlement = newAccessReviewTemplateSetupEntitlement(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AccessConflict = newAccessConflict(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.LocalMCPGovernance = newLocalMCPGovernance(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ClaudeMCPHook = newClaudeMCPHook(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AppSecretAdmin = newAppSecretAdmin(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AppUser = newAppUser(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AppEntitlementMonitorBinding = newAppEntitlementMonitorBinding(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -421,6 +431,9 @@ func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk.FundRule = newFundRule(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.SubjectAppLimit = newSubjectAppLimit(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Hooks = newHooks(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.CustomRoleRegistry = newCustomRoleRegistry(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.CustomRole = newCustomRole(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.CustomRolePublish = newCustomRolePublish(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ExternalOAuthClient = newExternalOAuthClient(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ModelAPIKey = newModelAPIKey(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.OAuthAuthorizationMy = newOAuthAuthorizationMy(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -433,6 +446,8 @@ func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk.ProviderCredential = newProviderCredential(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.LocalDirectoryConfig = newLocalDirectoryConfig(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.LocalUserInvitation = newLocalUserInvitation(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.LocalDirectoryMember = newLocalDirectoryMember(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.MyCredentials = newMyCredentials(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Policies = newPolicies(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AccountProvisionPolicyTest = newAccountProvisionPolicyTest(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.PolicyValidate = newPolicyValidate(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -470,10 +485,12 @@ func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk.TaskSearch = newTaskSearch(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ToolGatesSearch = newToolGatesSearch(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.UserSearch = newUserSearch(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.VirtualMCPServer = newVirtualMCPServer(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.WebhooksSearch = newWebhooksSearch(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.WorkloadFederation = newWorkloadFederation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.XAAClientAudienceMapping = newXAAClientAudienceMapping(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Principal = newPrincipal(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Experience = newExperience(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AIGovernanceSettings = newAIGovernanceSettings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AgentClassifier = newAgentClassifier(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AWSExternalIDSettings = newAWSExternalIDSettings(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -504,8 +521,8 @@ func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk.ToolGates = newToolGates(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.UserAttributeManagement = newUserAttributeManagement(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.User = newUser(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.UserCredentials = newUserCredentials(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Vault = newVault(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.VirtualMCPServer = newVirtualMCPServer(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.VirtualMCPToolBinding = newVirtualMCPToolBinding(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.VirtualMCPToolsetBinding = newVirtualMCPToolsetBinding(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Webhooks = newWebhooks(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -514,7 +531,6 @@ func New(opts ...SDKOption) *ConductoroneAPI {
 	sdk.AppOwnersV2 = newAppOwnersV2(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AppResourceOwnersV2 = newAppResourceOwnersV2(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.AppUserOwnersV2 = newAppUserOwnersV2(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.UserOwnersV2 = newUserOwnersV2(sdk, sdk.sdkConfiguration, sdk.hooks)
 
 	return sdk
 }

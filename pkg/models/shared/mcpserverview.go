@@ -61,6 +61,31 @@ func (e *MCPServerViewDataSensitivity) IsExact() bool {
 	return false
 }
 
+// MCPServerViewLocalMCPDirectMode - Override for direct calls from local agent harnesses. Unspecified inherits the tenant setting.
+type MCPServerViewLocalMCPDirectMode string
+
+const (
+	MCPServerViewLocalMCPDirectModeLocalMcpDirectModeUnspecified     MCPServerViewLocalMCPDirectMode = "LOCAL_MCP_DIRECT_MODE_UNSPECIFIED"
+	MCPServerViewLocalMCPDirectModeLocalMcpDirectModeGatewayRequired MCPServerViewLocalMCPDirectMode = "LOCAL_MCP_DIRECT_MODE_GATEWAY_REQUIRED"
+	MCPServerViewLocalMCPDirectModeLocalMcpDirectModeDirectWithHooks MCPServerViewLocalMCPDirectMode = "LOCAL_MCP_DIRECT_MODE_DIRECT_WITH_HOOKS"
+	MCPServerViewLocalMCPDirectModeLocalMcpDirectModeBlocked         MCPServerViewLocalMCPDirectMode = "LOCAL_MCP_DIRECT_MODE_BLOCKED"
+)
+
+func (e MCPServerViewLocalMCPDirectMode) ToPointer() *MCPServerViewLocalMCPDirectMode {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MCPServerViewLocalMCPDirectMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "LOCAL_MCP_DIRECT_MODE_UNSPECIFIED", "LOCAL_MCP_DIRECT_MODE_GATEWAY_REQUIRED", "LOCAL_MCP_DIRECT_MODE_DIRECT_WITH_HOOKS", "LOCAL_MCP_DIRECT_MODE_BLOCKED":
+			return true
+		}
+	}
+	return false
+}
+
 // Oauth2ClientIDMode - How the OAuth2 client_id was acquired (manual / DCR / CIMD). Read-only;
 //
 //	derived from stored config. Empty for non-authorization_code servers.
@@ -224,6 +249,9 @@ type MCPServerView struct {
 	AppID *string `json:"appId,omitempty"`
 	// Authentication method in use. Read-only; derived from stored config.
 	AuthMethod *MCPServerViewAuthMethod `json:"authMethod,omitempty"`
+	// ID of the access profile that holds this MCP server's automatic (birthright) access.
+	//  Read-only. The profile exists only after automatic access is set up for this server.
+	AutomaticAccessProfileID *string `json:"automaticAccessProfileId,omitempty"`
 	// AWS SigV4 access key ID (the public half of the credential pair).
 	//  Read-only; derived from stored config. Surfaced so the edit form can
 	//  pre-fill the field on load without exposing the sealed secret.
@@ -281,6 +309,8 @@ type MCPServerView struct {
 	//  that point. Read-only.
 	EndpointURLLocked *bool      `json:"endpointUrlLocked,omitempty"`
 	LastCalledAt      *time.Time `json:"lastCalledAt,omitempty"`
+	// Override for direct calls from local agent harnesses. Unspecified inherits the tenant setting.
+	LocalMcpDirectMode *MCPServerViewLocalMCPDirectMode `json:"localMcpDirectMode,omitempty"`
 	// Opaque catalog entry ID for hosted MCP servers (27-character KSUID).
 	//  Obtain valid IDs from the ListCatalog or GetCatalog RPCs.
 	McpServerCatalogID *string `json:"mcpServerCatalogId,omitempty"`
@@ -407,6 +437,13 @@ func (m *MCPServerView) GetAuthMethod() *MCPServerViewAuthMethod {
 		return nil
 	}
 	return m.AuthMethod
+}
+
+func (m *MCPServerView) GetAutomaticAccessProfileID() *string {
+	if m == nil {
+		return nil
+	}
+	return m.AutomaticAccessProfileID
 }
 
 func (m *MCPServerView) GetAwsAccessKeyID() *string {
@@ -540,6 +577,13 @@ func (m *MCPServerView) GetLastCalledAt() *time.Time {
 		return nil
 	}
 	return m.LastCalledAt
+}
+
+func (m *MCPServerView) GetLocalMcpDirectMode() *MCPServerViewLocalMCPDirectMode {
+	if m == nil {
+		return nil
+	}
+	return m.LocalMcpDirectMode
 }
 
 func (m *MCPServerView) GetMcpServerCatalogID() *string {
@@ -808,6 +852,8 @@ type MCPServerViewInput struct {
 	Description *string `json:"description,omitempty"`
 	// Admin-provided display name.
 	DisplayName *string `json:"displayName,omitempty"`
+	// Override for direct calls from local agent harnesses. Unspecified inherits the tenant setting.
+	LocalMcpDirectMode *MCPServerViewLocalMCPDirectMode `json:"localMcpDirectMode,omitempty"`
 	// Opaque catalog entry ID for hosted MCP servers (27-character KSUID).
 	//  Obtain valid IDs from the ListCatalog or GetCatalog RPCs.
 	McpServerCatalogID *string `json:"mcpServerCatalogId,omitempty"`
@@ -866,6 +912,13 @@ func (m *MCPServerViewInput) GetDisplayName() *string {
 		return nil
 	}
 	return m.DisplayName
+}
+
+func (m *MCPServerViewInput) GetLocalMcpDirectMode() *MCPServerViewLocalMCPDirectMode {
+	if m == nil {
+		return nil
+	}
+	return m.LocalMcpDirectMode
 }
 
 func (m *MCPServerViewInput) GetMcpServerCatalogID() *string {

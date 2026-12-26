@@ -30,3 +30,4 @@ custom := operations.C1APIEdgeV1EdgeServiceListInferenceTopToolsQueryParamDimens
 | `C1APIEdgeV1EdgeServiceListInferenceTopToolsQueryParamDimensionTbUsageAttributionDimensionModel`       | TB_USAGE_ATTRIBUTION_DIMENSION_MODEL                                                                   |
 | `C1APIEdgeV1EdgeServiceListInferenceTopToolsQueryParamDimensionTbUsageAttributionDimensionRoute`       | TB_USAGE_ATTRIBUTION_DIMENSION_ROUTE                                                                   |
 | `C1APIEdgeV1EdgeServiceListInferenceTopToolsQueryParamDimensionTbUsageAttributionDimensionCallRole`    | TB_USAGE_ATTRIBUTION_DIMENSION_CALL_ROLE                                                               |
+| `C1APIEdgeV1EdgeServiceListInferenceTopToolsQueryParamDimensionTbUsageAttributionDimensionEdge`        | TB_USAGE_ATTRIBUTION_DIMENSION_EDGE                                                                    |

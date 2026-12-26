@@ -2,10 +2,36 @@
 
 package shared
 
+// DirectoryValues - Only valid for Additional Email, Additional Username, Employee ID and Manager.
+type DirectoryValues string
+
+const (
+	DirectoryValuesUserAttributeMappingDirectoryValuesUnspecified DirectoryValues = "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_UNSPECIFIED"
+	DirectoryValuesUserAttributeMappingDirectoryValuesInclude     DirectoryValues = "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_INCLUDE"
+	DirectoryValuesUserAttributeMappingDirectoryValuesExclude     DirectoryValues = "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_EXCLUDE"
+)
+
+func (e DirectoryValues) ToPointer() *DirectoryValues {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DirectoryValues) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_UNSPECIFIED", "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_INCLUDE", "USER_ATTRIBUTE_MAPPING_DIRECTORY_VALUES_EXCLUDE":
+			return true
+		}
+	}
+	return false
+}
+
 // The UserAttributeManagementServiceCreateRequest message.
 type UserAttributeManagementServiceCreateRequest struct {
-	AttributeType *UserAttributeType                `json:"attributeType"`
-	ExpandMask    *UserAttributeMapConfigExpandMask `json:"expandMask,omitempty"`
+	AttributeType *UserAttributeType `json:"attributeType"`
+	// Only valid for Additional Email, Additional Username, Employee ID and Manager.
+	DirectoryValues *DirectoryValues                  `json:"directoryValues,omitempty"`
+	ExpandMask      *UserAttributeMapConfigExpandMask `json:"expandMask,omitempty"`
 	// The fallbacks field.
 	Fallbacks []UserAttributeMappingFallback `json:"fallbacks,omitempty"`
 	// The profileTypeIds field.
@@ -17,6 +43,13 @@ func (u *UserAttributeManagementServiceCreateRequest) GetAttributeType() *UserAt
 		return nil
 	}
 	return u.AttributeType
+}
+
+func (u *UserAttributeManagementServiceCreateRequest) GetDirectoryValues() *DirectoryValues {
+	if u == nil {
+		return nil
+	}
+	return u.DirectoryValues
 }
 
 func (u *UserAttributeManagementServiceCreateRequest) GetExpandMask() *UserAttributeMapConfigExpandMask {

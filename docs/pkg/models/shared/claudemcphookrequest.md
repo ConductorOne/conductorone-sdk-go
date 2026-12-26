@@ -1,0 +1,18 @@
+# ClaudeMCPHookRequest
+
+ClaudeMCPHookRequest is the policy-relevant projection of Claude Code hook JSON.
+ The HTTP endpoint accepts the complete hook envelope but discards raw inputs and results.
+
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `DurationMs`                                                                     | `*string`                                                                        | :heavy_minus_sign:                                                               | Optional result duration in milliseconds.                                        |
+| `HookEventName`                                                                  | `*string`                                                                        | :heavy_minus_sign:                                                               | Claude Code hook event name. Only PreToolUse and PostToolUse are supported.      |
+| `InputSizeBytes`                                                                 | `*int64`                                                                         | :heavy_minus_sign:                                                               | Size of the input JSON when supplied. Unavailable sizes are zero.                |
+| `McpServer`                                                                      | [*shared.ClaudeMCPHookServer](../../../pkg/models/shared/claudemcphookserver.md) | :heavy_minus_sign:                                                               | N/A                                                                              |
+| `ResponseSizeBytes`                                                              | `*int64`                                                                         | :heavy_minus_sign:                                                               | Size of the result JSON when supplied. Unavailable sizes are zero.               |
+| `SessionID`                                                                      | `*string`                                                                        | :heavy_minus_sign:                                                               | Claude Code session identifier used for correlation, not authentication.         |
+| `ToolName`                                                                       | `*string`                                                                        | :heavy_minus_sign:                                                               | Claude Code tool name, including the mcp__server__ prefix.                       |
+| `ToolUseID`                                                                      | `*string`                                                                        | :heavy_minus_sign:                                                               | Claude Code tool-use identifier used for correlation, not authentication.        |

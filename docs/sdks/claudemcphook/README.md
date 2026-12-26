@@ -1,0 +1,63 @@
+# ClaudeMCPHook
+
+## Overview
+
+### Available Operations
+
+* [Handle](#handle) - Handle
+
+## Handle
+
+Check an intercepted direct call or record metadata about a result. Returns Claude Code hook JSON.
+ Configure Claude Code with onFailure:"block" to block transport errors and events that cannot be decoded.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="c1.api.ai_governance.v1.ClaudeMCPHookService.Handle" method="post" path="/api/v1/ai-governance/local-mcp/claude-hook" -->
+```go
+package main
+
+import(
+	"context"
+	"github.com/conductorone/conductorone-sdk-go/pkg/models/shared"
+	conductoronesdkgo "github.com/conductorone/conductorone-sdk-go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := conductoronesdkgo.New(
+        conductoronesdkgo.WithSecurity(shared.Security{
+            BearerAuth: "<YOUR_BEARER_TOKEN_HERE>",
+            Oauth: "<YOUR_OAUTH_HERE>",
+        }),
+    )
+
+    res, err := s.ClaudeMCPHook.Handle(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ClaudeMCPHookResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                      | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `ctx`                                                                          | [context.Context](https://pkg.go.dev/context#Context)                          | :heavy_check_mark:                                                             | The context to use for the request.                                            |
+| `request`                                                                      | [shared.ClaudeMCPHookRequest](../../pkg/models/shared/claudemcphookrequest.md) | :heavy_check_mark:                                                             | The request object to use for the request.                                     |
+| `opts`                                                                         | [][operations.Option](../../pkg/models/operations/option.md)                   | :heavy_minus_sign:                                                             | The options for this request.                                                  |
+
+### Response
+
+**[*operations.C1APIAiGovernanceV1ClaudeMCPHookServiceHandleResponse](../../pkg/models/operations/c1apiaigovernancev1claudemcphookservicehandleresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |

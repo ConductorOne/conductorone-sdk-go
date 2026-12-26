@@ -1,0 +1,12 @@
+# ClaudeMCPHookServer
+
+ClaudeMCPHookServer describes configuration provenance, not a transport identity.
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Name`                                                                                                         | `*string`                                                                                                      | :heavy_minus_sign:                                                                                             | Configured server name.                                                                                        |
+| `Source`                                                                                                       | `*string`                                                                                                      | :heavy_minus_sign:                                                                                             | Claude Code's source label. It is not trusted as proof of enrollment or ownership.                             |
+| `URL`                                                                                                          | `*string`                                                                                                      | :heavy_minus_sign:                                                                                             | Optional endpoint URL reported by the hook. When supplied, both name and URL must agree with the registration. |

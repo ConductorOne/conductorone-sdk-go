@@ -42,7 +42,9 @@ func (u *UserIntrospectResponseExpanded) GetAdditionalProperties() map[string]an
 type UserIntrospectResponse struct {
 	// The expanded field.
 	Expanded []UserIntrospectResponseExpanded `json:"expanded,omitempty"`
-	UserView *UserView                        `json:"userView,omitempty"`
+	// Custom role actions the caller holds unconditionally, as resource_type.verb (for example "app.search"). The view action is reported as get (for example "app.get").
+	UnconditionalCustomActions []string  `json:"unconditionalCustomActions,omitempty"`
+	UserView                   *UserView `json:"userView,omitempty"`
 }
 
 func (u *UserIntrospectResponse) GetExpanded() []UserIntrospectResponseExpanded {
@@ -50,6 +52,13 @@ func (u *UserIntrospectResponse) GetExpanded() []UserIntrospectResponseExpanded 
 		return nil
 	}
 	return u.Expanded
+}
+
+func (u *UserIntrospectResponse) GetUnconditionalCustomActions() []string {
+	if u == nil {
+		return nil
+	}
+	return u.UnconditionalCustomActions
 }
 
 func (u *UserIntrospectResponse) GetUserView() *UserView {
