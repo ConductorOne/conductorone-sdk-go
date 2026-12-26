@@ -1,0 +1,9 @@
+# C1APIAppV1AppUserServiceLookupRequest
+
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `AppUserServiceLookupRequest`                                                                    | [*shared.AppUserServiceLookupRequest](../../../pkg/models/shared/appuserservicelookuprequest.md) | :heavy_minus_sign:                                                                               | N/A                                                                                              |
+| `AppID`                                                                                          | `string`                                                                                         | :heavy_check_mark:                                                                               | N/A                                                                                              |

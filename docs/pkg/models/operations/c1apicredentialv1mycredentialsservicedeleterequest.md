@@ -1,0 +1,9 @@
+# C1APICredentialV1MyCredentialsServiceDeleteRequest
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `MyCredentialsServiceDeleteRequest`                                                                          | [*shared.MyCredentialsServiceDeleteRequest](../../../pkg/models/shared/mycredentialsservicedeleterequest.md) | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `CredentialID`                                                                                               | `string`                                                                                                     | :heavy_check_mark:                                                                                           | N/A                                                                                                          |

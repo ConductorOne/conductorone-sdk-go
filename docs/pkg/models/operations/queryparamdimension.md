@@ -30,3 +30,4 @@ custom := operations.QueryParamDimension("custom_value")
 | `QueryParamDimensionTbUsageAttributionDimensionModel`       | TB_USAGE_ATTRIBUTION_DIMENSION_MODEL                        |
 | `QueryParamDimensionTbUsageAttributionDimensionRoute`       | TB_USAGE_ATTRIBUTION_DIMENSION_ROUTE                        |
 | `QueryParamDimensionTbUsageAttributionDimensionCallRole`    | TB_USAGE_ATTRIBUTION_DIMENSION_CALL_ROLE                    |
+| `QueryParamDimensionTbUsageAttributionDimensionEdge`        | TB_USAGE_ATTRIBUTION_DIMENSION_EDGE                         |

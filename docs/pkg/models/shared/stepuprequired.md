@@ -1,6 +1,10 @@
-# StepUpRequired
+# ~~StepUpRequired~~
 
 StepUpRequired demands a stronger re-authentication before access is granted.
+
+ Deprecated: Sign-in policies use Allow with a floor_level or Deny.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 
 ## Fields

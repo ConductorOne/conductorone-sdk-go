@@ -34,6 +34,9 @@ const (
 	NativeFormatEdgeInferenceNativeFormatOpenaiResponses   NativeFormat = "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_RESPONSES"
 	NativeFormatEdgeInferenceNativeFormatOpenaiChat        NativeFormat = "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_CHAT"
 	NativeFormatEdgeInferenceNativeFormatAnthropicMessages NativeFormat = "EDGE_INFERENCE_NATIVE_FORMAT_ANTHROPIC_MESSAGES"
+	NativeFormatEdgeInferenceNativeFormatOpenaiDecisions   NativeFormat = "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_DECISIONS"
+	NativeFormatEdgeInferenceNativeFormatTypesafeSystemone NativeFormat = "EDGE_INFERENCE_NATIVE_FORMAT_TYPESAFE_SYSTEMONE"
+	NativeFormatEdgeInferenceNativeFormatGeminiDecisions   NativeFormat = "EDGE_INFERENCE_NATIVE_FORMAT_GEMINI_DECISIONS"
 )
 
 func (e NativeFormat) ToPointer() *NativeFormat {
@@ -44,7 +47,7 @@ func (e NativeFormat) ToPointer() *NativeFormat {
 func (e *NativeFormat) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "EDGE_INFERENCE_NATIVE_FORMAT_UNSPECIFIED", "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_RESPONSES", "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_CHAT", "EDGE_INFERENCE_NATIVE_FORMAT_ANTHROPIC_MESSAGES":
+		case "EDGE_INFERENCE_NATIVE_FORMAT_UNSPECIFIED", "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_RESPONSES", "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_CHAT", "EDGE_INFERENCE_NATIVE_FORMAT_ANTHROPIC_MESSAGES", "EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_DECISIONS", "EDGE_INFERENCE_NATIVE_FORMAT_TYPESAFE_SYSTEMONE", "EDGE_INFERENCE_NATIVE_FORMAT_GEMINI_DECISIONS":
 			return true
 		}
 	}
@@ -77,6 +80,8 @@ type EdgeInferenceCatalogVariant struct {
 	ModelHint *string `json:"modelHint,omitempty"`
 	// The modelIdGrammar field.
 	ModelIDGrammar *string `json:"modelIdGrammar,omitempty"`
+	// Known output token limits by upstream model ID. Missing entries have no known limit.
+	ModelMaxOutputTokens map[string]int64 `json:"modelMaxOutputTokens,omitempty"`
 	// Client format the variant serves.
 	NativeFormat *NativeFormat `json:"nativeFormat,omitempty"`
 	// Provider profile written to the target.
@@ -161,6 +166,13 @@ func (e *EdgeInferenceCatalogVariant) GetModelIDGrammar() *string {
 		return nil
 	}
 	return e.ModelIDGrammar
+}
+
+func (e *EdgeInferenceCatalogVariant) GetModelMaxOutputTokens() map[string]int64 {
+	if e == nil {
+		return nil
+	}
+	return e.ModelMaxOutputTokens
 }
 
 func (e *EdgeInferenceCatalogVariant) GetNativeFormat() *NativeFormat {

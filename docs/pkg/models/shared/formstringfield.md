@@ -8,6 +8,7 @@ This message contains a oneof named view. Only a single field of the following l
   - selectField
   - pickerField
   - dateField
+  - textFieldWithPresets
 
 
 
@@ -24,3 +25,4 @@ This message contains a oneof named view. Only a single field of the following l
 | `Rules`                                                                            | [*shared.StringRules](../../../pkg/models/shared/stringrules.md)                   | :heavy_minus_sign:                                                                 | N/A                                                                                |
 | `SelectField`                                                                      | [*shared.SelectField](../../../pkg/models/shared/selectfield.md)                   | :heavy_minus_sign:                                                                 | N/A                                                                                |
 | `TextField`                                                                        | [*shared.TextField](../../../pkg/models/shared/textfield.md)                       | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `TextFieldWithPresets`                                                             | [*shared.TextFieldWithPresets](../../../pkg/models/shared/textfieldwithpresets.md) | :heavy_minus_sign:                                                                 | N/A                                                                                |
