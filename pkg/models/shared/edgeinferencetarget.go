@@ -6,9 +6,10 @@ package shared
 type EdgeInferenceTargetCredentialSource string
 
 const (
-	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceUnspecified         EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_UNSPECIFIED"
-	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceTenantVault         EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT"
-	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceAwsWorkloadIdentity EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY"
+	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceUnspecified          EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_UNSPECIFIED"
+	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceTenantVault          EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT"
+	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceAwsWorkloadIdentity  EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY"
+	EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceOidcWorkloadIdentity EdgeInferenceTargetCredentialSource = "EDGE_INFERENCE_CREDENTIAL_SOURCE_OIDC_WORKLOAD_IDENTITY"
 )
 
 func (e EdgeInferenceTargetCredentialSource) ToPointer() *EdgeInferenceTargetCredentialSource {
@@ -19,7 +20,7 @@ func (e EdgeInferenceTargetCredentialSource) ToPointer() *EdgeInferenceTargetCre
 func (e *EdgeInferenceTargetCredentialSource) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "EDGE_INFERENCE_CREDENTIAL_SOURCE_UNSPECIFIED", "EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT", "EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY":
+		case "EDGE_INFERENCE_CREDENTIAL_SOURCE_UNSPECIFIED", "EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT", "EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY", "EDGE_INFERENCE_CREDENTIAL_SOURCE_OIDC_WORKLOAD_IDENTITY":
 			return true
 		}
 	}
@@ -44,12 +45,18 @@ type EdgeInferenceTarget struct {
 	CredentialRecipe *string `json:"credentialRecipe,omitempty"`
 	// The credentialSource field.
 	CredentialSource *EdgeInferenceTargetCredentialSource `json:"credentialSource,omitempty"`
+	// ID of the custom endpoint connection on this Edge.
+	CustomConnectionID *string `json:"customConnectionId,omitempty"`
 	// Empty only when a catalog variant expands it.
 	Destination *string `json:"destination,omitempty"`
 	// Output-only: resolved active version in the distributed configuration.
 	ExpectedSecretVersion *string `json:"expectedSecretVersion,omitempty"`
+	// Output token limit to advertise for this target, not a request cap. Zero uses the model's known limit, if any.
+	//  A nonzero value must not exceed a known provider limit.
+	MaxOutputTokens *int64 `json:"maxOutputTokens,omitempty"`
 	// The modelIdGrammar field.
-	ModelIDGrammar *string `json:"modelIdGrammar,omitempty"`
+	ModelIDGrammar       *string                            `json:"modelIdGrammar,omitempty"`
+	OidcWorkloadIdentity *EdgeInferenceOidcWorkloadIdentity `json:"oidcWorkloadIdentity,omitempty"`
 	// Empty only when catalog_entry_id and catalog_variant_id expand it; the expanded target is validated in full.
 	ProviderProfile *string `json:"providerProfile,omitempty"`
 	// The reasoningEffort field.
@@ -58,15 +65,20 @@ type EdgeInferenceTarget struct {
 	Region *string `json:"region,omitempty"`
 	// The secretId field.
 	SecretID *string `json:"secretId,omitempty"`
+	// Reasoning effort values the custom model supports: none, minimal, low, medium, or high.
+	SupportedReasoningEfforts []string `json:"supportedReasoningEfforts,omitempty"`
 	// The targetId field.
-	TargetID *string `json:"targetId,omitempty"`
+	TargetID   *string                  `json:"targetId,omitempty"`
+	TokenRates *EdgeInferenceTokenRates `json:"tokenRates,omitempty"`
 	// Empty only for credential-source targets on a route following a C1 tier; tier publication supplies
 	//  the model and validates the expanded target in full. Ordinary targets must supply a model.
+	//  Vertex model IDs can contain up to 128 characters on each side of the slash.
 	UpstreamModelID *string `json:"upstreamModelId,omitempty"`
 	// The upstreamPath field.
 	UpstreamPath *string `json:"upstreamPath,omitempty"`
 	// The vaultBoundaryId field.
-	VaultBoundaryID *string `json:"vaultBoundaryId,omitempty"`
+	VaultBoundaryID *string                        `json:"vaultBoundaryId,omitempty"`
+	VertexChat      *EdgeInferenceVertexChatConfig `json:"vertexChat,omitempty"`
 }
 
 func (e *EdgeInferenceTarget) GetCatalogEntryID() *string {
@@ -125,6 +137,13 @@ func (e *EdgeInferenceTarget) GetCredentialSource() *EdgeInferenceTargetCredenti
 	return e.CredentialSource
 }
 
+func (e *EdgeInferenceTarget) GetCustomConnectionID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CustomConnectionID
+}
+
 func (e *EdgeInferenceTarget) GetDestination() *string {
 	if e == nil {
 		return nil
@@ -139,11 +158,25 @@ func (e *EdgeInferenceTarget) GetExpectedSecretVersion() *string {
 	return e.ExpectedSecretVersion
 }
 
+func (e *EdgeInferenceTarget) GetMaxOutputTokens() *int64 {
+	if e == nil {
+		return nil
+	}
+	return e.MaxOutputTokens
+}
+
 func (e *EdgeInferenceTarget) GetModelIDGrammar() *string {
 	if e == nil {
 		return nil
 	}
 	return e.ModelIDGrammar
+}
+
+func (e *EdgeInferenceTarget) GetOidcWorkloadIdentity() *EdgeInferenceOidcWorkloadIdentity {
+	if e == nil {
+		return nil
+	}
+	return e.OidcWorkloadIdentity
 }
 
 func (e *EdgeInferenceTarget) GetProviderProfile() *string {
@@ -174,11 +207,25 @@ func (e *EdgeInferenceTarget) GetSecretID() *string {
 	return e.SecretID
 }
 
+func (e *EdgeInferenceTarget) GetSupportedReasoningEfforts() []string {
+	if e == nil {
+		return nil
+	}
+	return e.SupportedReasoningEfforts
+}
+
 func (e *EdgeInferenceTarget) GetTargetID() *string {
 	if e == nil {
 		return nil
 	}
 	return e.TargetID
+}
+
+func (e *EdgeInferenceTarget) GetTokenRates() *EdgeInferenceTokenRates {
+	if e == nil {
+		return nil
+	}
+	return e.TokenRates
 }
 
 func (e *EdgeInferenceTarget) GetUpstreamModelID() *string {
@@ -200,4 +247,11 @@ func (e *EdgeInferenceTarget) GetVaultBoundaryID() *string {
 		return nil
 	}
 	return e.VaultBoundaryID
+}
+
+func (e *EdgeInferenceTarget) GetVertexChat() *EdgeInferenceVertexChatConfig {
+	if e == nil {
+		return nil
+	}
+	return e.VertexChat
 }

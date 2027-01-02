@@ -147,25 +147,52 @@ func (e *Processing) IsExact() bool {
 	return false
 }
 
-// Recommendation - The recommendation field.
-type Recommendation string
+// TaskRecommendation - The recommendation field.
+type TaskRecommendation string
 
 const (
-	RecommendationInsightRecommendationUnspecified Recommendation = "INSIGHT_RECOMMENDATION_UNSPECIFIED"
-	RecommendationInsightRecommendationApprove     Recommendation = "INSIGHT_RECOMMENDATION_APPROVE"
-	RecommendationInsightRecommendationDeny        Recommendation = "INSIGHT_RECOMMENDATION_DENY"
-	RecommendationInsightRecommendationReview      Recommendation = "INSIGHT_RECOMMENDATION_REVIEW"
+	TaskRecommendationInsightRecommendationUnspecified TaskRecommendation = "INSIGHT_RECOMMENDATION_UNSPECIFIED"
+	TaskRecommendationInsightRecommendationApprove     TaskRecommendation = "INSIGHT_RECOMMENDATION_APPROVE"
+	TaskRecommendationInsightRecommendationDeny        TaskRecommendation = "INSIGHT_RECOMMENDATION_DENY"
+	TaskRecommendationInsightRecommendationReview      TaskRecommendation = "INSIGHT_RECOMMENDATION_REVIEW"
 )
 
-func (e Recommendation) ToPointer() *Recommendation {
+func (e TaskRecommendation) ToPointer() *TaskRecommendation {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Recommendation) IsExact() bool {
+func (e *TaskRecommendation) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "INSIGHT_RECOMMENDATION_UNSPECIFIED", "INSIGHT_RECOMMENDATION_APPROVE", "INSIGHT_RECOMMENDATION_DENY", "INSIGHT_RECOMMENDATION_REVIEW":
+			return true
+		}
+	}
+	return false
+}
+
+// TaskSource - The channel through which this task was created.
+type TaskSource string
+
+const (
+	TaskSourceSourceUnspecified   TaskSource = "SOURCE_UNSPECIFIED"
+	TaskSourceSourceC1            TaskSource = "SOURCE_C1"
+	TaskSourceSourceJira          TaskSource = "SOURCE_JIRA"
+	TaskSourceSourceSlack         TaskSource = "SOURCE_SLACK"
+	TaskSourceSourceCopilotAgents TaskSource = "SOURCE_COPILOT_AGENTS"
+	TaskSourceSourceServicenow    TaskSource = "SOURCE_SERVICENOW"
+)
+
+func (e TaskSource) ToPointer() *TaskSource {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *TaskSource) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "SOURCE_UNSPECIFIED", "SOURCE_C1", "SOURCE_JIRA", "SOURCE_SLACK", "SOURCE_COPILOT_AGENTS", "SOURCE_SERVICENOW":
 			return true
 		}
 	}
@@ -236,10 +263,12 @@ type Task struct {
 	// The processing state of a task as defined by the `processing_enum`
 	Processing *Processing `json:"processing,omitempty"`
 	// The recommendation field.
-	Recommendation *Recommendation `json:"recommendation,omitempty"`
+	Recommendation *TaskRecommendation `json:"recommendation,omitempty"`
 	// Ancestor entitlements that will also be revoked when this revoke task is approved.
 	//  Populated at ticket creation time for inherited grant revocations.
 	RevocationTargets []TaskRevocationTarget `json:"revocationTargets,omitempty"`
+	// The channel through which this task was created.
+	Source *TaskSource `json:"source,omitempty"`
 	// The current state of the task as defined by the `state_enum`
 	State *TaskState `json:"state,omitempty"`
 	// An array of IDs belonging to Identity Users that are allowed to review this step in a task.
@@ -408,7 +437,7 @@ func (t *Task) GetProcessing() *Processing {
 	return t.Processing
 }
 
-func (t *Task) GetRecommendation() *Recommendation {
+func (t *Task) GetRecommendation() *TaskRecommendation {
 	if t == nil {
 		return nil
 	}
@@ -420,6 +449,13 @@ func (t *Task) GetRevocationTargets() []TaskRevocationTarget {
 		return nil
 	}
 	return t.RevocationTargets
+}
+
+func (t *Task) GetSource() *TaskSource {
+	if t == nil {
+		return nil
+	}
+	return t.Source
 }
 
 func (t *Task) GetState() *TaskState {

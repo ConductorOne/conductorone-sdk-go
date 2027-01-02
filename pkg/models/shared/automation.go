@@ -96,7 +96,8 @@ type Automation struct {
 	Context              *AutomationContext    `json:"context,omitempty"`
 	CreatedAt            *time.Time            `json:"createdAt,omitempty"`
 	// The currentVersion field.
-	CurrentVersion *int64 `integer:"string" json:"currentVersion,omitempty"`
+	CurrentVersion *int64     `integer:"string" json:"currentVersion,omitempty"`
+	DeletedAt      *time.Time `json:"deletedAt,omitempty"`
 	// The description field.
 	Description *string `json:"description,omitempty"`
 	// The displayName field.
@@ -115,7 +116,8 @@ type Automation struct {
 	// The primaryTriggerType field.
 	PrimaryTriggerType *PrimaryTriggerType `json:"primaryTriggerType,omitempty"`
 	// The triggers field.
-	Triggers []AutomationTrigger `json:"triggers,omitempty"`
+	Triggers  []AutomationTrigger `json:"triggers,omitempty"`
+	UpdatedAt *time.Time          `json:"updatedAt,omitempty"`
 }
 
 func (a Automation) MarshalJSON() ([]byte, error) {
@@ -192,6 +194,13 @@ func (a *Automation) GetCurrentVersion() *int64 {
 	return a.CurrentVersion
 }
 
+func (a *Automation) GetDeletedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.DeletedAt
+}
+
 func (a *Automation) GetDescription() *string {
 	if a == nil {
 		return nil
@@ -262,6 +271,13 @@ func (a *Automation) GetTriggers() []AutomationTrigger {
 	return a.Triggers
 }
 
+func (a *Automation) GetUpdatedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.UpdatedAt
+}
+
 // AutomationInput - The Automation message.
 //
 // This message contains a oneof named disabled_reason. Only a single field of the following list may be set at a time:
@@ -288,7 +304,6 @@ type AutomationInput struct {
 	// The circuitBreakerPeriod field.
 	CircuitBreakerPeriod *CircuitBreakerPeriod `json:"circuitBreakerPeriod,omitempty"`
 	Context              *AutomationContext    `json:"context,omitempty"`
-	CreatedAt            *time.Time            `json:"createdAt,omitempty"`
 	// The currentVersion field.
 	CurrentVersion *int64 `integer:"string" json:"currentVersion,omitempty"`
 	// The description field.
@@ -368,13 +383,6 @@ func (a *AutomationInput) GetContext() *AutomationContext {
 		return nil
 	}
 	return a.Context
-}
-
-func (a *AutomationInput) GetCreatedAt() *time.Time {
-	if a == nil {
-		return nil
-	}
-	return a.CreatedAt
 }
 
 func (a *AutomationInput) GetCurrentVersion() *int64 {

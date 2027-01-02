@@ -5,11 +5,11 @@ package shared
 // AppEntitlementView - The app entitlement view contains the serialized app entitlement and paths to objects referenced by the app entitlement.
 type AppEntitlementView struct {
 	AppEntitlement *AppEntitlement `json:"appEntitlement,omitempty"`
-	// JSONPATH expression indicating the location of the App object in the  array.
+	// JSONPATH expression indicating the location of the App object in the expanded array.
 	AppPath *string `json:"appPath,omitempty"`
-	// JSONPATH expression indicating the location of the App Resource Type object in the expanded array.
+	// JSONPATH expression indicating the location of the App Resource object in the expanded array.
 	AppResourcePath *string `json:"appResourcePath,omitempty"`
-	// JSONPATH expression indicating the location of the App Resource object in the  array.
+	// JSONPATH expression indicating the location of the App Resource Type object in the expanded array.
 	AppResourceTypePath *string                 `json:"appResourceTypePath,omitempty"`
 	ObjectPermissions   *ActorObjectPermissions `json:"objectPermissions,omitempty"`
 }

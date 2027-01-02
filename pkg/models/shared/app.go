@@ -112,6 +112,12 @@ type App struct {
 	IsDirectory *bool `json:"isDirectory,omitempty"`
 	// The isManuallyManaged field.
 	IsManuallyManaged *bool `json:"isManuallyManaged,omitempty"`
+	// An HTTPS URL that users with access to the app can open from the app catalog to sign in to the app.
+	//  Returned only to app owners and system owners.
+	LoginURL *string `json:"loginUrl,omitempty"`
+	// When true, the app catalog shows login_url to users who currently have access to the app. Defaults to false.
+	//  Returned only to app owners and system owners.
+	LoginURLVisible *bool `json:"loginUrlVisible,omitempty"`
 	// The URL of a logo to display for the app.
 	LogoURI       *string           `json:"logoUri,omitempty"`
 	MatchBatonRef *AppMatchBatonRef `json:"matchBatonRef,omitempty"`
@@ -303,6 +309,20 @@ func (a *App) GetIsManuallyManaged() *bool {
 	return a.IsManuallyManaged
 }
 
+func (a *App) GetLoginURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LoginURL
+}
+
+func (a *App) GetLoginURLVisible() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.LoginURLVisible
+}
+
 func (a *App) GetLogoURI() *string {
 	if a == nil {
 		return nil
@@ -405,8 +425,14 @@ type AppInput struct {
 	// If you add instructions here, they will be shown to users in the access request form when requesting access for this app.
 	Instructions *string `json:"instructions,omitempty"`
 	// The isManuallyManaged field.
-	IsManuallyManaged *bool             `json:"isManuallyManaged,omitempty"`
-	MatchBatonRef     *AppMatchBatonRef `json:"matchBatonRef,omitempty"`
+	IsManuallyManaged *bool `json:"isManuallyManaged,omitempty"`
+	// An HTTPS URL that users with access to the app can open from the app catalog to sign in to the app.
+	//  Returned only to app owners and system owners.
+	LoginURL *string `json:"loginUrl,omitempty"`
+	// When true, the app catalog shows login_url to users who currently have access to the app. Defaults to false.
+	//  Returned only to app owners and system owners.
+	LoginURLVisible *bool             `json:"loginUrlVisible,omitempty"`
+	MatchBatonRef   *AppMatchBatonRef `json:"matchBatonRef,omitempty"`
 	// The cost of an app per-seat, so that total cost can be calculated by the grant count.
 	//  Must be between 0 and 1,000,000 (USD per seat per month). On update, -1 resets the cost to its default.
 	MonthlyCostUsd *int `json:"monthlyCostUsd,omitempty"`
@@ -521,6 +547,20 @@ func (a *AppInput) GetIsManuallyManaged() *bool {
 		return nil
 	}
 	return a.IsManuallyManaged
+}
+
+func (a *AppInput) GetLoginURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LoginURL
+}
+
+func (a *AppInput) GetLoginURLVisible() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.LoginURLVisible
 }
 
 func (a *AppInput) GetMatchBatonRef() *AppMatchBatonRef {

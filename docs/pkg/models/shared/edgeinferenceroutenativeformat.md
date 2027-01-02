@@ -24,3 +24,6 @@ custom := shared.EdgeInferenceRouteNativeFormat("custom_value")
 | `EdgeInferenceRouteNativeFormatEdgeInferenceNativeFormatOpenaiResponses`   | EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_RESPONSES                              |
 | `EdgeInferenceRouteNativeFormatEdgeInferenceNativeFormatOpenaiChat`        | EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_CHAT                                   |
 | `EdgeInferenceRouteNativeFormatEdgeInferenceNativeFormatAnthropicMessages` | EDGE_INFERENCE_NATIVE_FORMAT_ANTHROPIC_MESSAGES                            |
+| `EdgeInferenceRouteNativeFormatEdgeInferenceNativeFormatOpenaiDecisions`   | EDGE_INFERENCE_NATIVE_FORMAT_OPENAI_DECISIONS                              |
+| `EdgeInferenceRouteNativeFormatEdgeInferenceNativeFormatTypesafeSystemone` | EDGE_INFERENCE_NATIVE_FORMAT_TYPESAFE_SYSTEMONE                            |
+| `EdgeInferenceRouteNativeFormatEdgeInferenceNativeFormatGeminiDecisions`   | EDGE_INFERENCE_NATIVE_FORMAT_GEMINI_DECISIONS                              |

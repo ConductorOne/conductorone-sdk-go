@@ -1,6 +1,6 @@
 # StatusFilter
 
-Optional filter by invitation status.
+Optional filter by member status in this local directory.
 
 ## Example Usage
 
@@ -9,7 +9,7 @@ import (
 	"github.com/conductorone/conductorone-sdk-go/pkg/models/shared"
 )
 
-value := shared.StatusFilterLocalInvitationStatusUnspecified
+value := shared.StatusFilterLocalDirectoryMemberStatusUnspecified
 
 // Open enum: custom values can be created with a direct type cast
 custom := shared.StatusFilter("custom_value")
@@ -18,10 +18,8 @@ custom := shared.StatusFilter("custom_value")
 
 ## Values
 
-| Name                                           | Value                                          |
-| ---------------------------------------------- | ---------------------------------------------- |
-| `StatusFilterLocalInvitationStatusUnspecified` | LOCAL_INVITATION_STATUS_UNSPECIFIED            |
-| `StatusFilterLocalInvitationStatusPending`     | LOCAL_INVITATION_STATUS_PENDING                |
-| `StatusFilterLocalInvitationStatusAccepted`    | LOCAL_INVITATION_STATUS_ACCEPTED               |
-| `StatusFilterLocalInvitationStatusRevoked`     | LOCAL_INVITATION_STATUS_REVOKED                |
-| `StatusFilterLocalInvitationStatusExpired`     | LOCAL_INVITATION_STATUS_EXPIRED                |
+| Name                                                | Value                                               |
+| --------------------------------------------------- | --------------------------------------------------- |
+| `StatusFilterLocalDirectoryMemberStatusUnspecified` | LOCAL_DIRECTORY_MEMBER_STATUS_UNSPECIFIED           |
+| `StatusFilterLocalDirectoryMemberStatusEnabled`     | LOCAL_DIRECTORY_MEMBER_STATUS_ENABLED               |
+| `StatusFilterLocalDirectoryMemberStatusDisabled`    | LOCAL_DIRECTORY_MEMBER_STATUS_DISABLED              |

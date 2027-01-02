@@ -5,8 +5,9 @@ package shared
 // The TaskActionsServiceApproveRequest object lets you approve a task.
 type TaskActionsServiceApproveRequest struct {
 	// The comment attached to the request.
-	Comment    *string         `json:"comment,omitempty"`
-	ExpandMask *TaskExpandMask `json:"expandMask,omitempty"`
+	Comment          *string         `json:"comment,omitempty"`
+	DecisionFormData map[string]any  `json:"decisionFormData,omitempty"`
+	ExpandMask       *TaskExpandMask `json:"expandMask,omitempty"`
 	// The ID of the policy step on the given task to approve.
 	PolicyStepID string `json:"policyStepId"`
 }
@@ -16,6 +17,13 @@ func (t *TaskActionsServiceApproveRequest) GetComment() *string {
 		return nil
 	}
 	return t.Comment
+}
+
+func (t *TaskActionsServiceApproveRequest) GetDecisionFormData() map[string]any {
+	if t == nil {
+		return nil
+	}
+	return t.DecisionFormData
 }
 
 func (t *TaskActionsServiceApproveRequest) GetExpandMask() *TaskExpandMask {

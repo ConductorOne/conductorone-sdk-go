@@ -30,3 +30,4 @@ custom := operations.C1APIEdgeV1EdgeServiceListEgressTrafficEventsQueryParamDime
 | `C1APIEdgeV1EdgeServiceListEgressTrafficEventsQueryParamDimensionTbUsageAttributionDimensionModel`       | TB_USAGE_ATTRIBUTION_DIMENSION_MODEL                                                                     |
 | `C1APIEdgeV1EdgeServiceListEgressTrafficEventsQueryParamDimensionTbUsageAttributionDimensionRoute`       | TB_USAGE_ATTRIBUTION_DIMENSION_ROUTE                                                                     |
 | `C1APIEdgeV1EdgeServiceListEgressTrafficEventsQueryParamDimensionTbUsageAttributionDimensionCallRole`    | TB_USAGE_ATTRIBUTION_DIMENSION_CALL_ROLE                                                                 |
+| `C1APIEdgeV1EdgeServiceListEgressTrafficEventsQueryParamDimensionTbUsageAttributionDimensionEdge`        | TB_USAGE_ATTRIBUTION_DIMENSION_EDGE                                                                      |

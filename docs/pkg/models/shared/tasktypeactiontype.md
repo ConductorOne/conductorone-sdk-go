@@ -29,3 +29,4 @@ custom := shared.TaskTypeActionType("custom_value")
 | `TaskTypeActionTypeTypeManual`          | TYPE_MANUAL                             |
 | `TaskTypeActionTypeTypeCredentialIssue` | TYPE_CREDENTIAL_ISSUE                   |
 | `TaskTypeActionTypeTypeSpendRemedy`     | TYPE_SPEND_REMEDY                       |
+| `TaskTypeActionTypeTypeGroupUpdate`     | TYPE_GROUP_UPDATE                       |

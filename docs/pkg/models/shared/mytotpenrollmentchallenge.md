@@ -1,0 +1,13 @@
+# MyTotpEnrollmentChallenge
+
+MyTotpEnrollmentChallenge holds the shared secret and settings for adding an authenticator app.
+
+
+## Fields
+
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `Digits`                                                                                     | `*int`                                                                                       | :heavy_minus_sign:                                                                           | Number of digits in each one-time code.                                                      |
+| `OtpauthURI`                                                                                 | `*string`                                                                                    | :heavy_minus_sign:                                                                           | otpauth:// URI encoding the shared secret and settings for QR code display.                  |
+| `Period`                                                                                     | `*string`                                                                                    | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `Secret`                                                                                     | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Base32-encoded shared secret for manual entry into an authenticator app. Returned only once. |

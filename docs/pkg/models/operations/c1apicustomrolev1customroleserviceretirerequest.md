@@ -1,0 +1,9 @@
+# C1APICustomRoleV1CustomRoleServiceRetireRequest
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `CustomRoleServiceRetireRequest`                                                                       | [*shared.CustomRoleServiceRetireRequest](../../../pkg/models/shared/customroleserviceretirerequest.md) | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |
+| `CustomRoleID`                                                                                         | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
