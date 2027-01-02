@@ -13,7 +13,7 @@
 
 ## Add
 
-Adds an owner to an app.
+Adds an owner to an app. Returns NOT_FOUND if the app has been deleted.
 
 ### Example Usage
 
@@ -72,7 +72,7 @@ func main() {
 
 ## Delete
 
-Delete deletes the owners from a given app.
+Delete deletes the owners from a given app. Returns NOT_FOUND if the app has been deleted.
 
 ### Example Usage
 
@@ -246,7 +246,7 @@ func main() {
 
 ## Remove
 
-Removes an owner from an app.
+Removes an owner from an app. Returns NOT_FOUND if the app has been deleted.
 
 ### Example Usage
 
@@ -305,7 +305,7 @@ func main() {
 
 ## Set
 
-Sets the owners for a given app to the specified list of users.
+Sets the owners for a given app to the specified list of users. Duplicate ids are ignored; ids that are not existing users are rejected with INVALID_ARGUMENT and nothing is changed. Returns NOT_FOUND if the app has been deleted.
 
 ### Example Usage
 

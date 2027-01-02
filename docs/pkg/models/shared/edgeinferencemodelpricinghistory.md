@@ -1,0 +1,14 @@
+# EdgeInferenceModelPricingHistory
+
+EdgeInferenceModelPricingHistory holds dated pricing for one current or retired inference model on an Edge.
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `ModelID`                                                                                       | `*string`                                                                                       | :heavy_minus_sign:                                                                              | Upstream model identifier.                                                                      |
+| `ProviderID`                                                                                    | `*string`                                                                                       | :heavy_minus_sign:                                                                              | Canonical provider identifier (e.g. "openai", "anthropic", "vertex", "bedrock").                |
+| `Retired`                                                                                       | `*bool`                                                                                         | :heavy_minus_sign:                                                                              | True when no current target uses the model and historical custom pricing is still available.    |
+| `RetiredAt`                                                                                     | [*time.Time](https://pkg.go.dev/time#Time)                                                      | :heavy_minus_sign:                                                                              | N/A                                                                                             |
+| `Windows`                                                                                       | [][shared.EdgeInferencePricingWindow](../../../pkg/models/shared/edgeinferencepricingwindow.md) | :heavy_minus_sign:                                                                              | Pricing windows in chronological order. Custom overrides from different targets can overlap.    |

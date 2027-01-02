@@ -18,8 +18,9 @@ custom := shared.EdgeInferenceTargetCredentialSource("custom_value")
 
 ## Values
 
-| Name                                                                                  | Value                                                                                 |
-| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceUnspecified`         | EDGE_INFERENCE_CREDENTIAL_SOURCE_UNSPECIFIED                                          |
-| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceTenantVault`         | EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT                                         |
-| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceAwsWorkloadIdentity` | EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY                                |
+| Name                                                                                   | Value                                                                                  |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceUnspecified`          | EDGE_INFERENCE_CREDENTIAL_SOURCE_UNSPECIFIED                                           |
+| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceTenantVault`          | EDGE_INFERENCE_CREDENTIAL_SOURCE_TENANT_VAULT                                          |
+| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceAwsWorkloadIdentity`  | EDGE_INFERENCE_CREDENTIAL_SOURCE_AWS_WORKLOAD_IDENTITY                                 |
+| `EdgeInferenceTargetCredentialSourceEdgeInferenceCredentialSourceOidcWorkloadIdentity` | EDGE_INFERENCE_CREDENTIAL_SOURCE_OIDC_WORKLOAD_IDENTITY                                |

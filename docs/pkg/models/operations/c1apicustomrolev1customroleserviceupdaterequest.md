@@ -1,0 +1,9 @@
+# C1APICustomRoleV1CustomRoleServiceUpdateRequest
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `CustomRoleServiceUpdateRequest`                                                                       | [*shared.CustomRoleServiceUpdateRequest](../../../pkg/models/shared/customroleserviceupdaterequest.md) | :heavy_minus_sign:                                                                                     | N/A                                                                                                    |
+| `CustomRoleID`                                                                                         | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    |

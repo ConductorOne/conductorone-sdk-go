@@ -8,9 +8,10 @@ C1ConnectorConfigFormComponent renders the shared admin connector-settings form 
 
 ## Fields
 
-| Field                       | Type                        | Required                    | Description                 |
-| --------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| `AppID`                     | `*string`                   | :heavy_minus_sign:          | The appId field.            |
-| `ConnectorID`               | `*string`                   | :heavy_minus_sign:          | The connectorId field.      |
-| `SkipActionName`            | `*string`                   | :heavy_minus_sign:          | The skipActionName field.   |
-| `SubmitActionName`          | `*string`                   | :heavy_minus_sign:          | The submitActionName field. |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `AppID`                                                  | `*string`                                                | :heavy_minus_sign:                                       | The appId field.                                         |
+| `ConfigTarget`                                           | `*string`                                                | :heavy_minus_sign:                                       | Credential set to edit: production (default) or testing. |
+| `ConnectorID`                                            | `*string`                                                | :heavy_minus_sign:                                       | The connectorId field.                                   |
+| `SkipActionName`                                         | `*string`                                                | :heavy_minus_sign:                                       | The skipActionName field.                                |
+| `SubmitActionName`                                       | `*string`                                                | :heavy_minus_sign:                                       | The submitActionName field.                              |

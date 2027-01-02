@@ -1,0 +1,14 @@
+# TBInferenceRoutingFailure
+
+TBInferenceRoutingFailure is one requested model that could not be routed.
+
+
+## Fields
+
+| Field                                                                                       | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `DistinctCallerCount`                                                                       | `*string`                                                                                   | :heavy_minus_sign:                                                                          | Distinct callers that made those requests.                                                  |
+| `FailedRequestCount`                                                                        | `*string`                                                                                   | :heavy_minus_sign:                                                                          | Requests for this model that failed routing in the window.                                  |
+| `LastSeen`                                                                                  | [*time.Time](https://pkg.go.dev/time#Time)                                                  | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `ReasonCode`                                                                                | `*string`                                                                                   | :heavy_minus_sign:                                                                          | The error code the most recent failed request received, for example<br/> "unknown_model_route". |
+| `RequestedModel`                                                                            | `*string`                                                                                   | :heavy_minus_sign:                                                                          | The model or route ID the caller asked for.                                                 |

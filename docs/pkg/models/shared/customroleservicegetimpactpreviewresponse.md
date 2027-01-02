@@ -1,0 +1,11 @@
+# CustomRoleServiceGetImpactPreviewResponse
+
+CustomRoleServiceGetImpactPreviewResponse returns the preview and one page of deltas.
+
+
+## Fields
+
+| Field                                                                                                                  | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `NextPageToken`                                                                                                        | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | The token for the next page of deltas, empty on the last page.                                                         |
+| `Preview`                                                                                                              | [*shared.CustomRoleServicePreviewImpactResponse](../../../pkg/models/shared/customroleservicepreviewimpactresponse.md) | :heavy_minus_sign:                                                                                                     | N/A                                                                                                                    |

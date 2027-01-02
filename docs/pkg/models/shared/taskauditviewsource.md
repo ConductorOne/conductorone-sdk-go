@@ -25,3 +25,4 @@ custom := shared.TaskAuditViewSource("custom_value")
 | `TaskAuditViewSourceSourceJira`          | SOURCE_JIRA                              |
 | `TaskAuditViewSourceSourceSlack`         | SOURCE_SLACK                             |
 | `TaskAuditViewSourceSourceCopilotAgents` | SOURCE_COPILOT_AGENTS                    |
+| `TaskAuditViewSourceSourceServicenow`    | SOURCE_SERVICENOW                        |

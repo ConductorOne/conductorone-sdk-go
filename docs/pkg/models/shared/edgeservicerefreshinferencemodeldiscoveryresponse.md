@@ -1,0 +1,10 @@
+# EdgeServiceRefreshInferenceModelDiscoveryResponse
+
+EdgeServiceRefreshInferenceModelDiscoveryResponse reports the refresh outcome.
+
+
+## Fields
+
+| Field                                                                                                                                                    | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Status`                                                                                                                                                 | [*shared.EdgeServiceRefreshInferenceModelDiscoveryResponseStatus](../../../pkg/models/shared/edgeservicerefreshinferencemodeldiscoveryresponsestatus.md) | :heavy_minus_sign:                                                                                                                                       | Whether a refresh started or was skipped.                                                                                                                |

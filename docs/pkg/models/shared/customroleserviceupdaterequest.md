@@ -1,0 +1,12 @@
+# CustomRoleServiceUpdateRequest
+
+CustomRoleServiceUpdateRequest edits the draft.
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `Base`                                                                                                       | [*shared.CustomRoleVersionSelector](../../../pkg/models/shared/customroleversionselector.md)                 | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `Definition`                                                                                                 | [*shared.CustomRoleDefinition](../../../pkg/models/shared/customroledefinition.md)                           | :heavy_minus_sign:                                                                                           | N/A                                                                                                          |
+| `ExpectedRevision`                                                                                           | `*string`                                                                                                    | :heavy_minus_sign:                                                                                           | The head revision the caller read. When set, the update fails with Aborted if the custom role changed since. |

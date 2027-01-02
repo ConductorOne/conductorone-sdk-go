@@ -4,7 +4,7 @@ package shared
 
 // AppResourceExpandMask - The app resource expand mask lets you get information about related objects from the request.
 type AppResourceExpandMask struct {
-	// The app resource expanded fields. Maybe be any combination of "*", "app_id", "app_resource_type_id".
+	// The app resource expanded fields. May be any combination of "*", "app_id", "app_resource_type_id", "parent_app_resource_type_id", and "parent_app_resource_id".
 	Paths []string `json:"paths,omitempty"`
 }
 

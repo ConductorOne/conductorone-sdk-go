@@ -154,6 +154,8 @@ type User struct {
 	ManagerIds []string `json:"managerIds,omitempty"`
 	// A list of objects mapped based on managerId attribute mappings configured in the system.
 	ManagerSources []UserAttributeMappingSource `json:"managerSources,omitempty"`
+	// The ID of the user this user was merged into. Set only on a deleted user that was merged into another user.
+	MergedIntoUserID *string `json:"mergedIntoUserId,omitempty"`
 	// The origin of the user, describing who owns the user's lifecycle.
 	Origin  *UserOrigin    `json:"origin,omitempty"`
 	Profile map[string]any `json:"profile,omitempty"`
@@ -342,6 +344,13 @@ func (u *User) GetManagerSources() []UserAttributeMappingSource {
 		return nil
 	}
 	return u.ManagerSources
+}
+
+func (u *User) GetMergedIntoUserID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.MergedIntoUserID
 }
 
 func (u *User) GetOrigin() *UserOrigin {

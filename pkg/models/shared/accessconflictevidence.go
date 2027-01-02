@@ -7,9 +7,25 @@ package shared
 // This message contains a oneof named detail. Only a single field of the following list may be set at a time:
 //   - monitorViolation
 type AccessConflictEvidence struct {
+	GroupAMatch *AccessConflictListMatch `json:"groupAMatch,omitempty"`
+	GroupBMatch *AccessConflictListMatch `json:"groupBMatch,omitempty"`
 	// The conflict monitor's display name when the finding was last observed.
 	MonitorDisplayName *string                                 `json:"monitorDisplayName,omitempty"`
 	MonitorViolation   *AccessConflictMonitorViolationEvidence `json:"monitorViolation,omitempty"`
+}
+
+func (a *AccessConflictEvidence) GetGroupAMatch() *AccessConflictListMatch {
+	if a == nil {
+		return nil
+	}
+	return a.GroupAMatch
+}
+
+func (a *AccessConflictEvidence) GetGroupBMatch() *AccessConflictListMatch {
+	if a == nil {
+		return nil
+	}
+	return a.GroupBMatch
 }
 
 func (a *AccessConflictEvidence) GetMonitorDisplayName() *string {

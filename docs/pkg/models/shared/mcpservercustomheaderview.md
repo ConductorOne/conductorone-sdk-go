@@ -1,0 +1,15 @@
+# MCPServerCustomHeaderView
+
+MCPServerCustomHeaderView describes a configured custom header. Secret
+ values are never returned.
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `Name`                                                                                                 | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | HTTP header name.                                                                                      |
+| `Secret`                                                                                               | `*bool`                                                                                                | :heavy_minus_sign:                                                                                     | Whether the value is a secret.                                                                         |
+| `SetBy`                                                                                                | [*shared.MCPServerCustomHeaderViewSetBy](../../../pkg/models/shared/mcpservercustomheaderviewsetby.md) | :heavy_minus_sign:                                                                                     | Who supplies the value.                                                                                |
+| `Value`                                                                                                | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | The value of an admin-set header that is not secret. Empty otherwise.                                  |
+| `ValueConfigured`                                                                                      | `*bool`                                                                                                | :heavy_minus_sign:                                                                                     | Whether an admin-set value is stored.                                                                  |

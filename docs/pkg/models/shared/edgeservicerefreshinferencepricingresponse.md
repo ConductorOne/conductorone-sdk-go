@@ -1,0 +1,10 @@
+# EdgeServiceRefreshInferencePricingResponse
+
+EdgeServiceRefreshInferencePricingResponse reports the sync outcome.
+
+
+## Fields
+
+| Field                                                                                                                                      | Type                                                                                                                                       | Required                                                                                                                                   | Description                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Status`                                                                                                                                   | [*shared.EdgeServiceRefreshInferencePricingResponseStatus](../../../pkg/models/shared/edgeservicerefreshinferencepricingresponsestatus.md) | :heavy_minus_sign:                                                                                                                         | Whether the pricing sync was requested.                                                                                                    |
